@@ -1,3 +1,5 @@
-## 2025-05-15 - [Architecture] Carousel-per-card Anti-pattern
-**Learning:** In the LUMINA codebase, the `MovieCarousel` component was being used to wrap individual `MovieCard` instances in main gallery pages (Movies/Series). This created a massive DOM overhead as each "carousel" instance included navigation buttons, scroll containers, and logic that were never used or visible, but still cost rendering and reconciliation time.
-**Action:** Always prefer flat CSS Grid layouts for gallery views. Reserve `MovieCarousel` only for distinct horizontal sections where actual side-scrolling functionality is required (e.g., "Trending Now" rows).
+# Bolt's Journal - Critical Learnings
+
+## 2026-06-01 - Identifying High-Frequency Component Bottlenecks in FSD/Streaming UI
+**Learning:** In a streaming platform architecture with many carousels (e.g., 7+ on the Home page), a single un-memoized component like `MovieCard` can lead to hundreds of redundant re-renders whenever the page state (like scroll position or user data) updates. Even if the component itself is relatively simple, the cumulative reconciliation cost across 50+ instances is significant.
+**Action:** Prioritize memoizing the most frequently repeated "leaf" components in grid/carousel layouts early in the optimization process.
