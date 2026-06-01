@@ -34,13 +34,29 @@ export const Home = () => {
       <HeroBanner content={trending[0] || movies[0]} />
 
       <div className="relative z-10 -mt-24 md:-mt-48">
+        {/* 1. Trending Now */}
         <MovieCarousel title="Trending Now" items={trending} />
+
+        {/* 2. New Releases */}
         <MovieCarousel title="New Releases" items={movies.filter(m => m.year === 2024)} />
-        <MovieCarousel title="Binge-worthy Series" items={series} />
-        <MovieCarousel title="Action & Thrills" items={movies.filter(m => m.genres.includes('Action'))} />
-        <MovieCarousel title="Sci-Fi Journeys" items={movies.filter(m => m.genres.includes('Sci-Fi'))} />
-        <MovieCarousel title="Drama Selection" items={movies.filter(m => m.genres.includes('Drama'))} />
-        <MovieCarousel title="Lumina Originals" items={[...movies, ...series].filter(i => i.rating > 8.5)} />
+
+        {/* 3. Popular Movies */}
+        <MovieCarousel title="Popular Movies" items={[...movies].sort((a, b) => b.rating - a.rating).slice(0, 10)} />
+
+        {/* 4. TV Series */}
+        <MovieCarousel title="TV Series" items={series} />
+
+        {/* 5. Continue Watching (progress bar demo) */}
+        <MovieCarousel
+          title="Continue Watching"
+          items={movies.slice(2, 5).map(m => ({ ...m, progress: Math.floor(Math.random() * 80) + 10 }))}
+        />
+
+        {/* 6. Recommended For You */}
+        <MovieCarousel title="Recommended For You" items={[...movies, ...series].sort(() => 0.5 - Math.random()).slice(0, 10)} />
+
+        {/* 7. Top 10 */}
+        <MovieCarousel title="Top 10" items={[...movies, ...series].sort((a, b) => b.rating - a.rating).slice(0, 10)} />
       </div>
     </div>
   );

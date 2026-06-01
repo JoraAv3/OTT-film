@@ -2,23 +2,35 @@ import { Link } from 'react-router-dom';
 import { Play, Plus, Star } from 'lucide-react';
 import { Content } from '@/types';
 import { cn } from '@/shared/lib/utils';
+import { AgeRatingBadge } from './AgeRatingBadge';
 
 interface MovieCardProps {
   content: Content;
   className?: string;
+  progress?: number; // 0 to 100
 }
 
-export const MovieCard = ({ content, className }: MovieCardProps) => {
+export const MovieCard = ({ content, className, progress }: MovieCardProps) => {
   return (
     <div className={cn("group relative flex-none w-[140px] md:w-[180px] transition-all duration-300 transform hover:scale-110 hover:z-20", className)}>
       <Link to={`/${content.type}/${content.id}`}>
-        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg">
+        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg relative">
           <img
             src={content.media.posterUrl}
             alt={content.title}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:brightness-50"
             loading="lazy"
           />
+
+          {/* Progress bar for "Continue Watching" */}
+          {progress !== undefined && (
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/40">
+              <div
+                className="h-full bg-accent"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          )}
         </div>
       </Link>
 
@@ -31,7 +43,7 @@ export const MovieCard = ({ content, className }: MovieCardProps) => {
             <span className="ml-0.5">{content.rating}</span>
           </div>
           <span className="text-[10px] text-gray-300">{content.year}</span>
-          <span className="text-[10px] px-1 border border-gray-500 rounded text-gray-300 uppercase">{content.ageRating}</span>
+          <AgeRatingBadge rating={content.ageRating} className="text-gray-300 border-gray-500" />
         </div>
 
         <div className="flex items-center gap-2 mt-2 pointer-events-auto">

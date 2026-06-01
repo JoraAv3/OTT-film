@@ -46,7 +46,11 @@ export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
           className="flex gap-3 md:gap-4 overflow-x-auto px-4 md:px-12 no-scrollbar scroll-smooth"
         >
           {items.map((item) => (
-            <MovieCard key={item.id} content={item} />
+            <MovieCard
+              key={item.id}
+              content={item}
+              progress={(item as any).progress}
+            />
           ))}
         </div>
 

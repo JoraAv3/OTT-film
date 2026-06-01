@@ -1,32 +1,56 @@
-# OTT-film — Premium Streaming Platform MVP
+# LUMINA — Premium Streaming Platform MVP
 
-Documentation for a Netflix-quality streaming frontend (original brand). **Application code is built from scratch** per `JULES_TZ.md` (Google Jules).
+A high-performance, cinematic streaming platform frontend built with React 19, TypeScript, and Tailwind CSS 4.
 
-## Documentation
+## 🚀 Getting Started
 
-| File | Description |
-|------|-------------|
-| [JULES_TZ.md](./JULES_TZ.md) | Main spec + Jules prompt |
-| [TZ_DESIGN.md](./TZ_DESIGN.md) | Design system, themes, UI references |
-| [TZ_STACK.md](./TZ_STACK.md) | Frontend & backend stack |
-| [TZ_LEGAL.md](./TZ_LEGAL.md) | Legal & compliance |
-| [TZ_MEDIA.md](./TZ_MEDIA.md) | Test media (no licensed movies) |
-| [AGENTS.md](./AGENTS.md) | Rules for Google Jules (auto-read) |
+### Prerequisites
+- Node.js 20+
+- npm 10+
 
-## Rules (Jules)
-
-Jules reads **`AGENTS.md`** automatically from the repo root.  
-In your task prompt: `Read AGENTS.md and all TZ_*.md files. Follow JULES_TZ.md.`
-
-## Media (MVP)
-
-Fictional titles and test assets only — see `TZ_MEDIA.md`.
-
-## Setup (after Jules scaffolds the app)
-
+### Installation
 ```bash
 npm install
+```
+
+### Development
+```bash
 npm run dev
 ```
 
-Jules setup script: `npm install && npm run build`
+### Build for Production
+```bash
+npm run build
+```
+
+## 📂 Project Structure (FSD-inspired)
+- `src/app/`: Global providers, layout, and router configuration.
+- `src/pages/`: Main page components for each route.
+- `src/widgets/`: Large, reusable self-contained UI blocks (e.g., Header, HeroBanner).
+- `src/features/`: User-facing features (e.g., Auth, CookieBanner).
+- `src/entities/`: Domain-specific business logic and components.
+- `src/shared/`: Reusable UI components, utilities, and hooks.
+- `src/services/`: API and mock service implementations.
+- `src/data/`: Mock data and static assets.
+- `src/types/`: Global TypeScript definitions.
+
+## 🛠 Tech Stack
+- **Framework:** React 19 + Vite 6
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4
+- **State Management:** Zustand
+- **Routing:** React Router 7
+- **Icons:** Lucide React
+- **Video Player:** React Player
+
+## 📄 Documentation index
+| File | Purpose |
+|------|---------|
+| `JULES_TZ.md` | Main spec, routes, phases |
+| `TZ_DESIGN.md` | Design refs, dark/light themes, UI components |
+| `TZ_STACK.md` | Tech stack, API structure |
+| `TZ_LEGAL.md` | GDPR, copyright, cookie policy |
+| `TZ_MEDIA.md` | Media rules and test assets |
+
+## ⚖️ Legal Disclaimer
+LUMINA is a demonstration platform. All movie titles, descriptions, and assets are fictional or royalty-free. No commercial content is hosted or licensed.

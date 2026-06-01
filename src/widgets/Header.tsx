@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Search, User, Menu, X, Sun, Moon, LogOut } from 'lucide-react';
+import { Search, User, Menu, X, LogOut } from 'lucide-react';
 import { useAuthStore } from '@/hooks/useAuthStore';
-import { useThemeStore } from '@/hooks/useThemeStore';
 import { cn } from '@/shared/lib/utils';
+import { ThemeToggle } from '@/shared/ui/ThemeToggle';
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { isAuthenticated, user, logout } = useAuthStore();
-  const { theme, setTheme } = useThemeStore();
   const location = useLocation();
 
   useEffect(() => {
@@ -24,15 +23,13 @@ export const Header = () => {
     setIsMobileMenuOpen(false);
   }, [location]);
 
-  const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  };
-
   return (
     <header
       className={cn(
         "fixed top-0 w-full z-50 transition-all duration-500 px-4 md:px-12 h-16 md:h-20 flex items-center justify-between",
-        isScrolled ? "bg-white/90 dark:bg-[#14141A]/90 backdrop-blur-md shadow-lg" : "bg-gradient-to-b from-black/50 to-transparent"
+        isScrolled
+          ? "bg-white/90 dark:bg-[#14141A]/90 backdrop-blur-md shadow-lg"
+          : "bg-gradient-to-b from-black/50 to-transparent"
       )}
     >
       <div className="flex items-center gap-8">
@@ -50,17 +47,21 @@ export const Header = () => {
       </div>
 
       <div className="flex items-center gap-4">
-        <Link to="/search" className="p-2 hover:bg-white/10 rounded-full transition-colors">
-          <Search size={20} className="text-gray-200" />
+        <Link
+          to="/search"
+          className={cn(
+            "p-2 hover:bg-black/5 dark:hover:bg-white/10 rounded-full transition-colors",
+            isScrolled ? "text-[#0B0B0F] dark:text-gray-200" : "text-gray-200"
+          )}
+        >
+          <Search size={20} />
         </Link>
 
-        <button
-          onClick={toggleTheme}
-          className="p-2 hover:bg-white/10 rounded-full transition-colors"
-          aria-label="Toggle theme"
-        >
-          {theme === 'dark' ? <Sun size={20} className="text-gray-200" /> : <Moon size={20} className="text-gray-200" />}
-        </button>
+        <ThemeToggle
+          className={cn(
+            isScrolled ? "" : "text-gray-200 hover:bg-white/10"
+          )}
+        />
 
         {isAuthenticated ? (
           <div className="relative group">
