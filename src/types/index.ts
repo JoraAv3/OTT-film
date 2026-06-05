@@ -15,6 +15,13 @@ export interface Cast {
   imageUrl?: string;
 }
 
+export interface WatchProgress {
+  contentId: string;
+  currentTime: number;
+  duration: number;
+  percentage: number;
+}
+
 export interface BaseContent {
   id: string;
   title: string;
@@ -26,6 +33,7 @@ export interface BaseContent {
   isDemo: boolean;
   media: MediaAssets;
   cast: Cast[];
+  watchProgress?: WatchProgress;
 }
 
 export interface Movie extends BaseContent {
