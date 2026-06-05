@@ -1,30 +1,32 @@
-import { Link } from 'react-router-dom';
+import React from 'react';
 
-export const TermsOfService = () => (
-  <div className="pt-32 pb-20 px-4 md:px-12 max-w-4xl mx-auto min-h-screen prose dark:prose-invert">
-    <h1 className="text-4xl font-bold mb-8 uppercase tracking-tighter">Terms of Service</h1>
-    <p className="text-gray-500 italic mb-8">Last Updated: May 19, 2026</p>
+export const TermsOfService = () => {
+  return (
+    <div className="pt-32 pb-20 px-4 md:px-12 max-w-4xl mx-auto">
+      <h1 className="text-4xl font-bold mb-8">Terms of Service</h1>
+      <div className="prose prose-invert max-w-none text-gray-300 space-y-6">
+        <p className="text-lg text-accent font-semibold">Demo Platform Disclaimer: This is a fictional project for demonstration purposes.</p>
 
-    <section className="mb-12">
-      <h2 className="text-2xl font-bold mb-4">1. Acceptance of Terms</h2>
-      <p>By accessing and using LUMINA ("the Service"), you agree to be bound by these terms and conditions. If you do not agree to all of these terms, do not use the Service.</p>
-    </section>
+        <section>
+          <h2 className="text-2xl font-bold text-white mb-4">1. Acceptance of Terms</h2>
+          <p>By using LUMINA, you agree to these fictional terms of service. This platform is for demonstration only and does not provide real commercial content.</p>
+        </section>
 
-    <section className="mb-12">
-      <h2 className="text-2xl font-bold mb-4">2. Use of the Service</h2>
-      <p>You may use the Service only for lawful purposes and in accordance with these Terms. You agree not to use the Service in any way that violates any applicable federal, state, local, or international law or regulation.</p>
-    </section>
+        <section>
+          <h2 className="text-2xl font-bold text-white mb-4">2. Usage Rules</h2>
+          <p>Users are prohibited from attempting to download or redistribute the test media provided on this platform. Access is limited to personal, non-commercial use.</p>
+        </section>
 
-    <section className="mb-12">
-      <h2 className="text-2xl font-bold mb-4">3. Subscription and Billing</h2>
-      <p>LUMINA offers subscription plans. By subscribing, you agree to pay all fees associated with your chosen plan. All payments are non-refundable unless required by law.</p>
-    </section>
+        <section>
+          <h2 className="text-2xl font-bold text-white mb-4">3. Subscriptions</h2>
+          <p>Subscription plans shown are part of the UI/UX demonstration. No real payments are processed, and no commercial licenses are granted.</p>
+        </section>
 
-    <section className="mb-12">
-      <h2 className="text-2xl font-bold mb-4">4. Intellectual Property</h2>
-      <p>The Service and its entire contents, features, and functionality (including but not limited to all information, software, text, displays, images, video, and audio) are owned by LUMINA or its licensors.</p>
-    </section>
-
-    <Link to="/" className="inline-block mt-8 px-8 py-3 bg-accent text-white font-bold rounded-xl">Back to Home</Link>
-  </div>
-);
+        <section>
+          <h2 className="text-2xl font-bold text-white mb-4">4. Limitation of Liability</h2>
+          <p>LUMINA is provided "as is" without any warranties. We are not responsible for any issues arising from the use of this demo application.</p>
+        </section>
+      </div>
+    </div>
+  );
+};

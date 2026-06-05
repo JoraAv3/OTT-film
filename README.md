@@ -1,32 +1,79 @@
-# OTT-film — Premium Streaming Platform MVP
+# LUMINA - Premium Streaming Platform
 
-Documentation for a Netflix-quality streaming frontend (original brand). **Application code is built from scratch** per `JULES_TZ.md` (Google Jules).
+LUMINA is a high-performance, premium movie streaming platform built with modern web technologies. This project is a full-featured SPA MVP demonstrating cinematic UI/UX, robust architecture, and seamless performance.
 
-## Documentation
+## 🚀 Tech Stack
 
-| File | Description |
-|------|-------------|
-| [JULES_TZ.md](./JULES_TZ.md) | Main spec + Jules prompt |
-| [TZ_DESIGN.md](./TZ_DESIGN.md) | Design system, themes, UI references |
-| [TZ_STACK.md](./TZ_STACK.md) | Frontend & backend stack |
-| [TZ_LEGAL.md](./TZ_LEGAL.md) | Legal & compliance |
-| [TZ_MEDIA.md](./TZ_MEDIA.md) | Test media (no licensed movies) |
-| [AGENTS.md](./AGENTS.md) | Rules for Google Jules (auto-read) |
+- **Framework:** React 19 + Vite 6
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS 4
+- **State Management:** Zustand 5
+- **Routing:** React Router 7
+- **Icons:** Lucide React
+- **Media:** React Player
 
-## Rules (Jules)
+## 📂 Architecture
 
-Jules reads **`AGENTS.md`** automatically from the repo root.  
-In your task prompt: `Read AGENTS.md and all TZ_*.md files. Follow JULES_TZ.md.`
+The project follows a **Feature-Sliced Design (FSD)** inspired architecture:
 
-## Media (MVP)
+- `src/app`: Global providers, styles, and layout.
+- `src/pages`: Top-level route components.
+- `src/widgets`: Complex UI components (e.g., HeroBanner, Carousels).
+- `src/features`: Interactive user actions (e.g., ThemeToggle, Search).
+- `src/entities`: Business entities (Movie/Series logic and types).
+- `src/shared`: Reusable UI components, hooks, and utilities.
+- `src/services`: Mock API and data services.
+- `src/data`: Mock datasets and constants.
 
-Fictional titles and test assets only — see `TZ_MEDIA.md`.
+## 🛠️ Getting Started
 
-## Setup (after Jules scaffolds the app)
+### Prerequisites
 
+- Node.js (Latest LTS recommended)
+- npm
+
+### Installation
+
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+### Development
+
+Run the development server:
 ```bash
-npm install
 npm run dev
 ```
 
-Jules setup script: `npm install && npm run build`
+The application will be available at `http://localhost:5173`.
+
+### Production Build
+
+Build the application for production:
+```bash
+npm run build
+```
+
+Preview the production build:
+```bash
+npm run preview
+```
+
+## ✨ Key Features
+
+- **12+ Routes:** Including Home, Browse, Search, Watch, Profile, and Subscription.
+- **Dynamic Home Page:** 7 content rows including Trending, New Releases, and personalized recommendations.
+- **LUMINA Branding:** Original cinematic identity (not a clone).
+- **Theme Support:** Native Dark and Light modes with `ThemeToggle`.
+- **Mock Service:** Seamless data fetching with simulated network delay.
+- **Responsive Design:** Optimized for Desktop, Tablet, and Mobile.
+- **Legal Compliance:** Privacy Policy, Terms of Service, and Cookie Banner included.
+
+## 📝 Demo Mode
+
+This application runs in **Demo Mode** by default (`VITE_USE_MOCK=true`). All content, including movie titles and descriptions, is fictional. Media assets are royalty-free or placeholders.
+
+---
+© 2026 LUMINA CINEMATICS. ALL RIGHTS RESERVED.

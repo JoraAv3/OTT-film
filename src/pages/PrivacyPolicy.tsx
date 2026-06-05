@@ -1,30 +1,32 @@
-import { Link } from 'react-router-dom';
+import React from 'react';
 
-export const PrivacyPolicy = () => (
-  <div className="pt-32 pb-20 px-4 md:px-12 max-w-4xl mx-auto min-h-screen prose dark:prose-invert">
-    <h1 className="text-4xl font-bold mb-8 uppercase tracking-tighter">Privacy Policy</h1>
-    <p className="text-gray-500 italic mb-8">Last Updated: May 19, 2026</p>
+export const PrivacyPolicy = () => {
+  return (
+    <div className="pt-32 pb-20 px-4 md:px-12 max-w-4xl mx-auto">
+      <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
+      <div className="prose prose-invert max-w-none text-gray-300 space-y-6">
+        <p className="text-lg text-accent font-semibold">Demo Platform Disclaimer: This is a fictional project for demonstration purposes.</p>
 
-    <section className="mb-12">
-      <h2 className="text-2xl font-bold mb-4">1. Introduction</h2>
-      <p>Welcome to LUMINA. We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you as to how we look after your personal data when you visit our website (regardless of where you visit it from) and tell you about your privacy rights and how the law protects you.</p>
-    </section>
+        <section>
+          <h2 className="text-2xl font-bold text-white mb-4">1. Data We Collect</h2>
+          <p>LUMINA collects minimal personal data necessary for the operation of the service, including email addresses and watch history for recommendations.</p>
+        </section>
 
-    <section className="mb-12">
-      <h2 className="text-2xl font-bold mb-4">2. The Data We Collect</h2>
-      <p>Personal data, or personal information, means any information about an individual from which that person can be identified. It does not include data where the identity has been removed (anonymous data).</p>
-      <ul>
-        <li><strong>Identity Data:</strong> includes first name, last name, username or similar identifier, and date of birth.</li>
-        <li><strong>Contact Data:</strong> includes email address and telephone numbers.</li>
-        <li><strong>Usage Data:</strong> includes information about how you use our website, products and services.</li>
-      </ul>
-    </section>
+        <section>
+          <h2 className="text-2xl font-bold text-white mb-4">2. How We Use Your Data</h2>
+          <p>Your data is used to provide access to the platform, personalize your experience, and process subscriptions (mocked in this demo).</p>
+        </section>
 
-    <section className="mb-12">
-      <h2 className="text-2xl font-bold mb-4">3. Demo Platform Disclaimer</h2>
-      <p className="p-4 bg-accent/5 border border-accent/20 rounded-xl font-bold">LUMINA is currently a demonstration platform. No real personal data is shared with third parties, and all content provided is for illustrative purposes only.</p>
-    </section>
+        <section>
+          <h2 className="text-2xl font-bold text-white mb-4">3. Cookies</h2>
+          <p>We use essential cookies for authentication and performance. You can manage your preferences through the cookie banner.</p>
+        </section>
 
-    <Link to="/" className="inline-block mt-8 px-8 py-3 bg-accent text-white font-bold rounded-xl">Back to Home</Link>
-  </div>
-);
+        <section>
+          <h2 className="text-2xl font-bold text-white mb-4">4. Your Rights</h2>
+          <p>Under GDPR and other regulations, you have the right to access, rectify, or delete your personal data. Contact our demo support for requests.</p>
+        </section>
+      </div>
+    </div>
+  );
+};

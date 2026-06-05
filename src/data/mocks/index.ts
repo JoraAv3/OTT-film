@@ -20,7 +20,13 @@ export const MOCK_MOVIES: Movie[] = [
     cast: [
       { id: 'c1', name: 'Elena Vance', role: 'Detective Jax' },
       { id: 'c2', name: 'Marcus Thorne', role: 'The Architect' }
-    ]
+    ],
+    watchProgress: {
+      contentId: 'm1',
+      currentTime: 3600,
+      duration: 7200,
+      percentage: 50
+    }
   },
   {
     id: 'm2',
@@ -38,7 +44,13 @@ export const MOCK_MOVIES: Movie[] = [
       backdropUrl: 'https://picsum.photos/seed/m2b/1920/1080',
       videoUrl: '/media/videos/sample.mp4'
     },
-    cast: [{ id: 'c3', name: 'John Smith', role: 'Agent Echo' }]
+    cast: [{ id: 'c3', name: 'John Smith', role: 'Agent Echo' }],
+    watchProgress: {
+      contentId: 'm2',
+      currentTime: 1200,
+      duration: 6300,
+      percentage: 19
+    }
   },
   {
     id: 'm3',
@@ -398,7 +410,13 @@ export const MOCK_SERIES: Series[] = [
           }
         ]
       }
-    ]
+    ],
+    watchProgress: {
+      contentId: 's1',
+      currentTime: 1800,
+      duration: 3600,
+      percentage: 50
+    }
   },
   {
     id: 's2',

@@ -29,6 +29,10 @@ export const Home = () => {
     return <div className="min-h-screen bg-[#0B0B0F] animate-pulse" />;
   }
 
+  const continueWatching = [...movies, ...series].filter(i => i.watchProgress);
+  const recommended = [...movies, ...series].filter(i => i.rating > 8).sort(() => 0.5 - Math.random());
+  const top10 = [...movies, ...series].sort((a, b) => b.rating - a.rating).slice(0, 10);
+
   return (
     <div className="pb-20">
       <HeroBanner content={trending[0] || movies[0]} />
@@ -36,11 +40,13 @@ export const Home = () => {
       <div className="relative z-10 -mt-24 md:-mt-48">
         <MovieCarousel title="Trending Now" items={trending} />
         <MovieCarousel title="New Releases" items={movies.filter(m => m.year === 2024)} />
-        <MovieCarousel title="Binge-worthy Series" items={series} />
-        <MovieCarousel title="Action & Thrills" items={movies.filter(m => m.genres.includes('Action'))} />
-        <MovieCarousel title="Sci-Fi Journeys" items={movies.filter(m => m.genres.includes('Sci-Fi'))} />
-        <MovieCarousel title="Drama Selection" items={movies.filter(m => m.genres.includes('Drama'))} />
-        <MovieCarousel title="Lumina Originals" items={[...movies, ...series].filter(i => i.rating > 8.5)} />
+        <MovieCarousel title="Popular Movies" items={movies.filter(m => m.rating > 7.5)} />
+        <MovieCarousel title="TV Series" items={series} />
+        {continueWatching.length > 0 && (
+          <MovieCarousel title="Continue Watching" items={continueWatching} />
+        )}
+        <MovieCarousel title="Recommended For You" items={recommended} />
+        <MovieCarousel title="Top 10" items={top10} />
       </div>
     </div>
   );
