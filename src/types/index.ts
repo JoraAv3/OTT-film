@@ -75,3 +75,9 @@ export interface SubscriptionPlan {
   features: string[];
   isPopular?: boolean;
 }
+
+export interface WatchProgress {
+  contentId: string;
+  progress: number; // percentage 0-100
+  lastWatched: string; // ISO date
+}
