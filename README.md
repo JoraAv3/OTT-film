@@ -22,11 +22,33 @@ In your task prompt: `Read AGENTS.md and all TZ_*.md files. Follow JULES_TZ.md.`
 
 Fictional titles and test assets only — see `TZ_MEDIA.md`.
 
-## Setup (after Jules scaffolds the app)
+## Setup
 
-```bash
-npm install
-npm run dev
-```
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-Jules setup script: `npm install && npm run build`
+2. **Configure environment:**
+   Create a `.env` file in the root directory:
+   ```env
+   VITE_USE_MOCK=true
+   ```
+
+3. **Run development server:**
+   ```bash
+   npm run dev
+   ```
+
+4. **Build for production:**
+   ```bash
+   npm run build
+   ```
+
+## Key Features
+
+- **LUMINA Branding:** Original premium identity, no Netflix/licensed assets.
+- **Dark/Light Mode:** Full design system with system preference support.
+- **Mock Service:** Robust mock data layer for 20+ movies and 10+ series.
+- **Responsive Layout:** Optimized for mobile, tablet, and desktop viewing.
+- **Interactive UI:** Cinematic hover effects, progress tracking, and category carousels.

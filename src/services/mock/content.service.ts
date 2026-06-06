@@ -1,5 +1,5 @@
-import { Content, Movie, Series } from '@/types';
-import { MOCK_MOVIES, MOCK_SERIES } from '@/data/mocks';
+import { Content, Movie, Series, WatchProgress } from '@/types';
+import { MOCK_MOVIES, MOCK_SERIES, MOCK_WATCH_PROGRESS } from '@/data/mocks';
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 const SIMULATED_DELAY = 500;
@@ -49,6 +49,51 @@ export const contentService = {
           item.title.toLowerCase().includes(q) ||
           item.genres.some(g => g.toLowerCase().includes(q))
       );
+    }
+    return [];
+  },
+
+  async getPopularMovies(): Promise<Movie[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return MOCK_MOVIES.filter(m => m.rating >= 8.0);
+    }
+    return [];
+  },
+
+  async getRecommended(): Promise<Content[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return [...MOCK_MOVIES, ...MOCK_SERIES].filter(i => i.rating >= 8.5);
+    }
+    return [];
+  },
+
+  async getTop10(): Promise<Content[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return [...MOCK_MOVIES, ...MOCK_SERIES]
+        .sort((a, b) => b.rating - a.rating)
+        .slice(0, 10);
+    }
+    return [];
+  },
+
+  async getWatchProgress(): Promise<WatchProgress[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return MOCK_WATCH_PROGRESS;
+    }
+    return [];
+  },
+
+  async getContinueWatching(): Promise<(Content & { progress: number })[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return MOCK_WATCH_PROGRESS.map(wp => {
+        const content = [...MOCK_MOVIES, ...MOCK_SERIES].find(c => c.id === wp.contentId);
+        return content ? { ...content, progress: wp.progress } : null;
+      }).filter((c): c is (Content & { progress: number }) => c !== null);
     }
     return [];
   }
