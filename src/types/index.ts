@@ -75,3 +75,18 @@ export interface SubscriptionPlan {
   features: string[];
   isPopular?: boolean;
 }
+
+export interface WatchProgress {
+  id: string;
+  contentId: string;
+  userId: string;
+  progress: number; // 0 to 1
+  updatedAt: string;
+}
+
+export interface Favorite {
+  id: string;
+  contentId: string;
+  userId: string;
+  createdAt: string;
+}
