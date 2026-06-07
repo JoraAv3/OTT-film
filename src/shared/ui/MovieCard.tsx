@@ -4,7 +4,7 @@ import { Content } from '@/types';
 import { cn } from '@/shared/lib/utils';
 
 interface MovieCardProps {
-  content: Content;
+  content: Content & { progress?: number };
   className?: string;
 }
 
@@ -12,13 +12,22 @@ export const MovieCard = ({ content, className }: MovieCardProps) => {
   return (
     <div className={cn("group relative flex-none w-[140px] md:w-[180px] transition-all duration-300 transform hover:scale-110 hover:z-20", className)}>
       <Link to={`/${content.type}/${content.id}`}>
-        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg">
+        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg relative">
           <img
             src={content.media.posterUrl}
             alt={content.title}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:brightness-50"
             loading="lazy"
           />
+
+          {content.progress !== undefined && (
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/30">
+              <div
+                className="h-full bg-accent"
+                style={{ width: `${content.progress * 100}%` }}
+              />
+            </div>
+          )}
         </div>
       </Link>
 

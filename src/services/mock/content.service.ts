@@ -1,55 +1,56 @@
-import { Content, Movie, Series } from '@/types';
-import { MOCK_MOVIES, MOCK_SERIES } from '@/data/mocks';
-
-const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
-const SIMULATED_DELAY = 500;
+import { MOCK_MOVIES, MOCK_SERIES, MOCK_WATCH_PROGRESS } from '@/data/mocks';
+import { Content, WatchProgress, Movie, Series } from '@/types';
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export const contentService = {
   async getTrending(): Promise<Content[]> {
-    if (USE_MOCK) {
-      await delay(SIMULATED_DELAY);
-      return [...MOCK_MOVIES, ...MOCK_SERIES].sort(() => 0.5 - Math.random()).slice(0, 10);
-    }
-    // Future API call
-    return [];
+    await delay(500);
+    return [...MOCK_MOVIES, ...MOCK_SERIES].sort((a, b) => b.rating - a.rating).slice(0, 10);
   },
 
   async getMovies(): Promise<Movie[]> {
-    if (USE_MOCK) {
-      await delay(SIMULATED_DELAY);
-      return MOCK_MOVIES;
-    }
-    return [];
+    await delay(500);
+    return MOCK_MOVIES;
   },
 
   async getSeries(): Promise<Series[]> {
-    if (USE_MOCK) {
-      await delay(SIMULATED_DELAY);
-      return MOCK_SERIES;
-    }
-    return [];
+    await delay(500);
+    return MOCK_SERIES;
   },
 
   async getContentById(id: string): Promise<Content | undefined> {
-    if (USE_MOCK) {
-      await delay(SIMULATED_DELAY);
-      return [...MOCK_MOVIES, ...MOCK_SERIES].find(item => item.id === id);
-    }
-    return undefined;
+    await delay(300);
+    return [...MOCK_MOVIES, ...MOCK_SERIES].find(c => c.id === id);
+  },
+
+  async getWatchProgress(userId: string): Promise<WatchProgress[]> {
+    await delay(300);
+    return MOCK_WATCH_PROGRESS.filter(wp => wp.userId === userId);
+  },
+
+  async getPopular(): Promise<Content[]> {
+    await delay(500);
+    return [...MOCK_MOVIES].sort((a, b) => b.rating - a.rating).slice(0, 10);
+  },
+
+  async getRecommended(): Promise<Content[]> {
+    await delay(500);
+    return [...MOCK_MOVIES, ...MOCK_SERIES].filter(c => c.rating > 8).sort(() => Math.random() - 0.5).slice(0, 10);
+  },
+
+  async getTop10(): Promise<Content[]> {
+    await delay(500);
+    return [...MOCK_MOVIES, ...MOCK_SERIES].sort((a, b) => b.rating - a.rating).slice(0, 10);
   },
 
   async searchContent(query: string): Promise<Content[]> {
-    if (USE_MOCK) {
-      await delay(SIMULATED_DELAY);
-      const q = query.toLowerCase();
-      return [...MOCK_MOVIES, ...MOCK_SERIES].filter(
-        item =>
-          item.title.toLowerCase().includes(q) ||
-          item.genres.some(g => g.toLowerCase().includes(q))
-      );
-    }
-    return [];
+    await delay(300);
+    const q = query.toLowerCase();
+    return [...MOCK_MOVIES, ...MOCK_SERIES].filter(c =>
+      c.title.toLowerCase().includes(q) ||
+      c.genres.some(g => g.toLowerCase().includes(q)) ||
+      c.cast.some(ca => ca.name.toLowerCase().includes(q))
+    );
   }
 };
