@@ -56,6 +56,18 @@ export interface Series extends BaseContent {
 
 export type Content = Movie | Series;
 
+export interface WatchProgress {
+  contentId: string;
+  progress: number; // Percentage 0-100
+  duration: number; // Seconds watched
+  updatedAt: string;
+}
+
+export interface Favorite {
+  contentId: string;
+  addedAt: string;
+}
+
 export interface User {
   id: string;
   email: string;

@@ -2,13 +2,15 @@ import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MovieCard } from '@/shared/ui/MovieCard';
 import { Content } from '@/types';
+import { cn } from '@/shared/lib/utils';
 
 interface MovieCarouselProps {
   title: string;
-  items: Content[];
+  items: (Content & { progress?: number })[];
+  isTop10?: boolean;
 }
 
-export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
+export const MovieCarousel = ({ title, items, isTop10 }: MovieCarouselProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -45,8 +47,19 @@ export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
           ref={scrollRef}
           className="flex gap-3 md:gap-4 overflow-x-auto px-4 md:px-12 no-scrollbar scroll-smooth"
         >
-          {items.map((item) => (
-            <MovieCard key={item.id} content={item} />
+          {items.map((item, index) => (
+            <div key={item.id} className="flex flex-none items-center">
+              {isTop10 && (
+                <div className="text-[80px] md:text-[140px] font-black text-white/20 -mr-6 md:-mr-10 select-none leading-none outline-text">
+                  {index + 1}
+                </div>
+              )}
+              <MovieCard
+                content={item}
+                progress={item.progress}
+                className={cn(isTop10 && "ml-2")}
+              />
+            </div>
           ))}
         </div>
 
