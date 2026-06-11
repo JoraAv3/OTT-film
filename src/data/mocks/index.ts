@@ -17,6 +17,7 @@ export const MOCK_MOVIES: Movie[] = [
       backdropUrl: 'https://picsum.photos/seed/m1b/1920/1080',
       videoUrl: '/media/videos/sample.mp4'
     },
+    progress: 45,
     cast: [
       { id: 'c1', name: 'Elena Vance', role: 'Detective Jax' },
       { id: 'c2', name: 'Marcus Thorne', role: 'The Architect' }
@@ -38,6 +39,7 @@ export const MOCK_MOVIES: Movie[] = [
       backdropUrl: 'https://picsum.photos/seed/m2b/1920/1080',
       videoUrl: '/media/videos/sample.mp4'
     },
+    progress: 80,
     cast: [{ id: 'c3', name: 'John Smith', role: 'Agent Echo' }]
   },
   {

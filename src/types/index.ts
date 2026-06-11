@@ -26,6 +26,7 @@ export interface BaseContent {
   isDemo: boolean;
   media: MediaAssets;
   cast: Cast[];
+  progress?: number; // percentage 0-100
 }
 
 export interface Movie extends BaseContent {

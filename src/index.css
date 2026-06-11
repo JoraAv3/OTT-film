@@ -31,3 +31,12 @@ body {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+.text-outline {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.5);
+  color: transparent;
+}
+
+.dark .text-outline {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.3);
+}
