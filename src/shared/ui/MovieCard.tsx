@@ -6,19 +6,38 @@ import { cn } from '@/shared/lib/utils';
 interface MovieCardProps {
   content: Content;
   className?: string;
+  rank?: number;
 }
 
-export const MovieCard = ({ content, className }: MovieCardProps) => {
+export const MovieCard = ({ content, className, rank }: MovieCardProps) => {
   return (
-    <div className={cn("group relative flex-none w-[140px] md:w-[180px] transition-all duration-300 transform hover:scale-110 hover:z-20", className)}>
+    <div className={cn(
+      "group relative flex-none transition-all duration-300 transform hover:scale-110 hover:z-20",
+      rank ? "w-[180px] md:w-[240px] ml-12 md:ml-20" : "w-[140px] md:w-[180px]",
+      className
+    )}>
+      {rank && (
+        <div className="absolute -left-12 md:-left-20 bottom-0 text-7xl md:text-9xl font-black text-outline tracking-tighter opacity-50 group-hover:opacity-100 transition-opacity select-none z-10 translate-y-2 md:translate-y-4">
+          {rank}
+        </div>
+      )}
+
       <Link to={`/${content.type}/${content.id}`}>
-        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg">
+        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg relative">
           <img
             src={content.media.posterUrl}
             alt={content.title}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:brightness-50"
             loading="lazy"
           />
+          {content.progress !== undefined && (
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/20">
+              <div
+                className="h-full bg-accent transition-all duration-500"
+                style={{ width: `${content.progress}%` }}
+              />
+            </div>
+          )}
         </div>
       </Link>
 

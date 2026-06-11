@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import { contentService } from '@/services/mock/content.service';
 import { HeroBanner } from '@/widgets/HeroBanner';
 import { MovieCarousel } from '@/widgets/MovieCarousel';
@@ -25,6 +25,22 @@ export const Home = () => {
     fetch();
   }, []);
 
+  const recommended = useMemo(() => {
+    return [...movies, ...series]
+      .sort(() => 0.5 - Math.random())
+      .slice(0, 10);
+  }, [movies, series]);
+
+  const top10 = useMemo(() => {
+    return [...movies, ...series]
+      .sort((a, b) => b.rating - a.rating)
+      .slice(0, 10);
+  }, [movies, series]);
+
+  const newReleases = useMemo(() => movies.filter(m => m.year === 2024), [movies]);
+  const popularMovies = useMemo(() => movies.filter(m => m.rating >= 8.0), [movies]);
+  const continueWatching = useMemo(() => movies.filter(m => m.progress !== undefined), [movies]);
+
   if (isLoading) {
     return <div className="min-h-screen bg-[#0B0B0F] animate-pulse" />;
   }
@@ -35,12 +51,17 @@ export const Home = () => {
 
       <div className="relative z-10 -mt-24 md:-mt-48">
         <MovieCarousel title="Trending Now" items={trending} />
-        <MovieCarousel title="New Releases" items={movies.filter(m => m.year === 2024)} />
-        <MovieCarousel title="Binge-worthy Series" items={series} />
-        <MovieCarousel title="Action & Thrills" items={movies.filter(m => m.genres.includes('Action'))} />
-        <MovieCarousel title="Sci-Fi Journeys" items={movies.filter(m => m.genres.includes('Sci-Fi'))} />
-        <MovieCarousel title="Drama Selection" items={movies.filter(m => m.genres.includes('Drama'))} />
-        <MovieCarousel title="Lumina Originals" items={[...movies, ...series].filter(i => i.rating > 8.5)} />
+        <MovieCarousel title="New Releases" items={newReleases} />
+        <MovieCarousel title="Popular Movies" items={popularMovies} />
+        <MovieCarousel title="TV Series" items={series} />
+        {continueWatching.length > 0 && (
+          <MovieCarousel
+            title="Continue Watching"
+            items={continueWatching}
+          />
+        )}
+        <MovieCarousel title="Recommended For You" items={recommended} />
+        <MovieCarousel title="Top 10" items={top10} showRank />
       </div>
     </div>
   );
