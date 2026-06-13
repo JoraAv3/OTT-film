@@ -576,3 +576,20 @@ export const MOCK_PLANS: SubscriptionPlan[] = [
     features: ['4K + HDR resolution', '4 screens at a time', 'No ads', 'Spatial audio']
   }
 ];
+
+export const MOCK_USER = {
+  id: 'u1',
+  email: 'demo@lumina.tv',
+  name: 'Demo User',
+  avatarUrl: 'https://api.dicebear.com/7.x/avataaars/svg?seed=Felix',
+  subscription: {
+    planId: 'plan-standard',
+    status: 'active',
+    validUntil: '2026-12-31'
+  },
+  watchProgress: [
+    { contentId: 'm1', progress: 45, lastWatched: '2026-05-20T14:30:00Z' },
+    { contentId: 's1', progress: 80, lastWatched: '2026-05-19T20:15:00Z' },
+    { contentId: 'm5', progress: 12, lastWatched: '2026-05-18T10:00:00Z' }
+  ]
+};
