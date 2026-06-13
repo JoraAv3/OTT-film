@@ -1,5 +1,5 @@
-import { Content, Movie, Series } from '@/types';
-import { MOCK_MOVIES, MOCK_SERIES } from '@/data/mocks';
+import { Content, Movie, Series, User } from '@/types';
+import { MOCK_MOVIES, MOCK_SERIES, MOCK_USER } from '@/data/mocks';
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 const SIMULATED_DELAY = 500;
@@ -49,6 +49,14 @@ export const contentService = {
           item.title.toLowerCase().includes(q) ||
           item.genres.some(g => g.toLowerCase().includes(q))
       );
+    }
+    return [];
+  },
+
+  async getUserProgress(): Promise<User['watchProgress']> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return MOCK_USER.watchProgress;
     }
     return [];
   }
