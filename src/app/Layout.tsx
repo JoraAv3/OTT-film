@@ -3,6 +3,18 @@ import { Header } from '@/widgets/Header';
 import { Footer } from '@/widgets/Footer';
 import { CookieBanner } from '@/features/CookieBanner';
 import { useEffect } from 'react';
+import { Home as HomeIcon, Search as SearchIcon, Bookmark as BookmarkIcon, User as UserIcon } from 'lucide-react';
+import { NavLink } from 'react-router-dom';
+
+const MobileNavLink = ({ to, icon, label }: { to: string; icon: React.ReactNode; label: string }) => (
+  <NavLink
+    to={to}
+    className={({ isActive }) => `flex flex-col items-center gap-1 text-[10px] ${isActive ? 'text-accent' : 'text-gray-500'}`}
+  >
+    {icon}
+    <span>{label}</span>
+  </NavLink>
+);
 
 export const Layout = () => {
   const { pathname } = useLocation();
@@ -30,16 +42,3 @@ export const Layout = () => {
     </div>
   );
 };
-
-import { NavLink } from 'react-router-dom';
-import { Home as HomeIcon, Search as SearchIcon, Bookmark as BookmarkIcon, User as UserIcon } from 'lucide-react';
-
-const MobileNavLink = ({ to, icon, label }: { to: string; icon: React.ReactNode; label: string }) => (
-  <NavLink
-    to={to}
-    className={({ isActive }) => `flex flex-col items-center gap-1 text-[10px] ${isActive ? 'text-accent' : 'text-gray-500'}`}
-  >
-    {icon}
-    <span>{label}</span>
-  </NavLink>
-);
