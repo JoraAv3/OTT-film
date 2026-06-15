@@ -1,4 +1,4 @@
-import { Movie, Series, SubscriptionPlan } from '@/types';
+import { Movie, Series, SubscriptionPlan, WatchProgress } from '@/types';
 
 export const MOCK_MOVIES: Movie[] = [
   {
@@ -575,4 +575,10 @@ export const MOCK_PLANS: SubscriptionPlan[] = [
     price: 19.99,
     features: ['4K + HDR resolution', '4 screens at a time', 'No ads', 'Spatial audio']
   }
+];
+
+export const MOCK_WATCH_PROGRESS: WatchProgress[] = [
+  { contentId: 'm1', progress: 45, lastWatchedAt: '2026-05-18T20:30:00Z' },
+  { contentId: 's1', progress: 80, lastWatchedAt: '2026-05-19T10:15:00Z' },
+  { contentId: 'm3', progress: 15, lastWatchedAt: '2026-05-17T14:20:00Z' }
 ];

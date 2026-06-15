@@ -1,32 +1,79 @@
-# OTT-film — Premium Streaming Platform MVP
+# LUMINA — Premium Streaming Platform MVP
 
-Documentation for a Netflix-quality streaming frontend (original brand). **Application code is built from scratch** per `JULES_TZ.md` (Google Jules).
+LUMINA is a high-performance, cinematic streaming platform frontend built with React 19, TypeScript, and Tailwind CSS 4. This MVP demonstrates a full streaming SPA with original branding and world-class UX.
 
-## Documentation
+## 🚀 Features
 
-| File | Description |
-|------|-------------|
-| [JULES_TZ.md](./JULES_TZ.md) | Main spec + Jules prompt |
-| [TZ_DESIGN.md](./TZ_DESIGN.md) | Design system, themes, UI references |
-| [TZ_STACK.md](./TZ_STACK.md) | Frontend & backend stack |
-| [TZ_LEGAL.md](./TZ_LEGAL.md) | Legal & compliance |
-| [TZ_MEDIA.md](./TZ_MEDIA.md) | Test media (no licensed movies) |
-| [AGENTS.md](./AGENTS.md) | Rules for Google Jules (auto-read) |
+- **Cinematic UX**: High-quality UI inspired by Netflix and Apple TV+.
+- **Full Streaming SPA**: 12+ routes including Home, Movies, Series, Detail, Player, and more.
+- **Dark & Light Themes**: Fully themed UI with persistence and system preference support.
+- **Responsive Design**: Optimized for mobile, tablet, and desktop with a mobile-first approach.
+- **Mock API**: Fully functional mock data layer with simulated delays (`VITE_USE_MOCK=true`).
+- **Legal Compliance**: Includes Privacy Policy, Terms of Service, and Cookie Consent banner.
 
-## Rules (Jules)
+## 🛠️ Tech Stack
 
-Jules reads **`AGENTS.md`** automatically from the repo root.  
-In your task prompt: `Read AGENTS.md and all TZ_*.md files. Follow JULES_TZ.md.`
+- **React 19**
+- **Vite 6**
+- **TypeScript**
+- **Tailwind CSS 4**
+- **React Router 7**
+- **Zustand 5**
+- **Lucide React** (Icons)
+- **React Player** (Video)
 
-## Media (MVP)
+## 📦 Project Structure
 
-Fictional titles and test assets only — see `TZ_MEDIA.md`.
+```
+src/
+  app/           # Routing and Theme providers
+  pages/         # Page components (Home, Movies, Series, etc.)
+  widgets/       # Complex UI components (Header, Hero, Carousel)
+  features/      # Business logic features (CookieBanner)
+  entities/      # Domain-specific components
+  shared/        # Shared UI components and utilities
+  data/mocks/    # Mock data (20+ movies, 10+ series)
+  services/mock/ # Mock API service layer
+  types/         # TypeScript definitions
+  hooks/         # Custom React hooks (Zustand stores)
+```
 
-## Setup (after Jules scaffolds the app)
+## 🚦 Getting Started
+
+### Prerequisites
+
+- Node.js (LTS recommended)
+- npm
+
+### Installation
 
 ```bash
+# Clone the repository and install dependencies
 npm install
+```
+
+### Development
+
+```bash
+# Start the development server
 npm run dev
 ```
 
-Jules setup script: `npm install && npm run build`
+### Build
+
+```bash
+# Build the project for production
+npm run build
+```
+
+## 📜 Documentation Index
+
+- [JULES_TZ.md](./JULES_TZ.md) — Main Technical Specification
+- [TZ_DESIGN.md](./TZ_DESIGN.md) — Design System & UI/UX
+- [TZ_STACK.md](./TZ_STACK.md) — Technology Stack
+- [TZ_LEGAL.md](./TZ_LEGAL.md) — Legal & Compliance
+- [TZ_MEDIA.md](./TZ_MEDIA.md) — Media Content Rules
+
+## ⚠️ Disclaimer
+
+LUMINA is a demonstration platform. All movie titles and descriptions are fictional. Content is used for illustrative purposes only and is not commercially licensed.

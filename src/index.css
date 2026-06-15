@@ -3,22 +3,39 @@
 @theme {
   --color-accent: #6C5CE7;
   --color-accent-hover: #7D6FF0;
+
+  --radius-md: 8px;
+
+  --shadow-card-dark: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-card-light: 0 4px 24px rgba(0,0,0,0.08);
 }
 
 :root {
   --bg-primary: #FFFFFF;
+  --bg-elevated: #F5F5F7;
+  --bg-surface: #EBEBEF;
   --text-primary: #0B0B0F;
+  --text-secondary: #4A4A5A;
+  --text-muted: #7A7A8A;
+  --border-color: rgba(0,0,0,0.08);
 }
 
 .dark {
   --bg-primary: #0B0B0F;
+  --bg-elevated: #14141A;
+  --bg-surface: #1C1C24;
   --text-primary: #FFFFFF;
+  --text-secondary: #A0A0B0;
+  --text-muted: #6B6B7B;
+  --border-color: rgba(255,255,255,0.1);
 }
 
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */
@@ -30,4 +47,14 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
+}
+
+@layer utilities {
+  .hero-gradient-dark {
+    background: linear-gradient(to top, #0B0B0F 0%, rgba(11, 11, 15, 0.8) 20%, transparent 100%);
+  }
+
+  .hero-gradient-light {
+    background: linear-gradient(to top, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 20%, transparent 100%);
+  }
 }
