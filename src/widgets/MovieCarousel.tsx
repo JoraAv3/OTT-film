@@ -2,13 +2,15 @@ import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MovieCard } from '@/shared/ui/MovieCard';
 import { Content } from '@/types';
+import React from 'react';
 
 interface MovieCarouselProps {
   title: string;
   items: Content[];
+  showRank?: boolean;
 }
 
-export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
+export const MovieCarousel = React.memo(({ title, items, showRank }: MovieCarouselProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -27,7 +29,7 @@ export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
   return (
     <section className="py-4 md:py-8 group/carousel relative">
       <div className="flex items-center justify-between px-4 md:px-12 mb-4">
-        <h2 className="text-lg md:text-2xl font-bold tracking-tight">{title}</h2>
+        <h2 className="text-lg md:text-2xl font-bold tracking-tight text-[#0B0B0F] dark:text-white">{title}</h2>
         <button className="text-xs md:text-sm font-semibold text-gray-500 hover:text-accent transition-colors">
           See All
         </button>
@@ -45,8 +47,8 @@ export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
           ref={scrollRef}
           className="flex gap-3 md:gap-4 overflow-x-auto px-4 md:px-12 no-scrollbar scroll-smooth"
         >
-          {items.map((item) => (
-            <MovieCard key={item.id} content={item} />
+          {items.map((item, index) => (
+            <MovieCard key={item.id} content={item} rank={showRank ? index + 1 : undefined} />
           ))}
         </div>
 
@@ -59,4 +61,6 @@ export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
       </div>
     </section>
   );
-};
+});
+
+MovieCarousel.displayName = 'MovieCarousel';

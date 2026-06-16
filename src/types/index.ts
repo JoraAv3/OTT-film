@@ -15,6 +15,11 @@ export interface Cast {
   imageUrl?: string;
 }
 
+export interface Director {
+  id: string;
+  name: string;
+}
+
 export interface BaseContent {
   id: string;
   title: string;
@@ -26,6 +31,7 @@ export interface BaseContent {
   isDemo: boolean;
   media: MediaAssets;
   cast: Cast[];
+  director?: Director;
 }
 
 export interface Movie extends BaseContent {
@@ -74,4 +80,16 @@ export interface SubscriptionPlan {
   price: number;
   features: string[];
   isPopular?: boolean;
+}
+
+export interface WatchProgress {
+  contentId: string;
+  currentTime: number;
+  duration: number;
+  lastUpdated: string;
+}
+
+export interface Favorite {
+  contentId: string;
+  addedAt: string;
 }
