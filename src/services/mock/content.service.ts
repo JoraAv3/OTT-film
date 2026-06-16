@@ -1,5 +1,5 @@
-import { Content, Movie, Series } from '@/types';
-import { MOCK_MOVIES, MOCK_SERIES } from '@/data/mocks';
+import { Content, Movie, Series, WatchProgress } from '@/types';
+import { MOCK_MOVIES, MOCK_SERIES, MOCK_WATCH_PROGRESS } from '@/data/mocks';
 
 const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
 const SIMULATED_DELAY = 500;
@@ -12,7 +12,6 @@ export const contentService = {
       await delay(SIMULATED_DELAY);
       return [...MOCK_MOVIES, ...MOCK_SERIES].sort(() => 0.5 - Math.random()).slice(0, 10);
     }
-    // Future API call
     return [];
   },
 
@@ -49,6 +48,30 @@ export const contentService = {
           item.title.toLowerCase().includes(q) ||
           item.genres.some(g => g.toLowerCase().includes(q))
       );
+    }
+    return [];
+  },
+
+  async getWatchProgress(): Promise<WatchProgress[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return MOCK_WATCH_PROGRESS;
+    }
+    return [];
+  },
+
+  async getPopular(): Promise<Content[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return [...MOCK_MOVIES, ...MOCK_SERIES].filter(i => i.rating > 8.0).sort(() => 0.5 - Math.random());
+    }
+    return [];
+  },
+
+  async getRecommended(): Promise<Content[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return [...MOCK_MOVIES, ...MOCK_SERIES].sort(() => 0.5 - Math.random()).slice(0, 10);
     }
     return [];
   }
