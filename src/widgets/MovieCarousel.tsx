@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import React, { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MovieCard } from '@/shared/ui/MovieCard';
 import { Content } from '@/types';
@@ -8,7 +8,7 @@ interface MovieCarouselProps {
   items: Content[];
 }
 
-export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
+const MovieCarouselComponent = ({ title, items }: MovieCarouselProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -60,3 +60,6 @@ export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
     </section>
   );
 };
+
+export const MovieCarousel = React.memo(MovieCarouselComponent);
+MovieCarousel.displayName = 'MovieCarousel';
