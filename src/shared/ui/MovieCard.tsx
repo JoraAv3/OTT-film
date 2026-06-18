@@ -6,19 +6,43 @@ import { cn } from '@/shared/lib/utils';
 interface MovieCardProps {
   content: Content;
   className?: string;
+  rank?: number;
+  progress?: number;
 }
 
-export const MovieCard = ({ content, className }: MovieCardProps) => {
+export const MovieCard = ({ content, className, rank, progress }: MovieCardProps) => {
   return (
-    <div className={cn("group relative flex-none w-[140px] md:w-[180px] transition-all duration-300 transform hover:scale-110 hover:z-20", className)}>
-      <Link to={`/${content.type}/${content.id}`}>
-        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg">
+    <div className={cn("group relative flex-none w-[140px] md:w-[180px] transition-all duration-300 transform hover:scale-110 hover:z-20", rank && "w-[200px] md:w-[260px] flex items-end", className)}>
+      {rank && (
+        <div className="absolute left-0 bottom-0 z-10 select-none pointer-events-none translate-x-[-15%] md:translate-x-[-25%]">
+          <span
+            className="text-[140px] md:text-[220px] font-black leading-[0.8] text-transparent drop-shadow-[0_0_30px_rgba(108,92,231,0.3)] select-none italic"
+            style={{
+              WebkitTextStroke: '4px #6C5CE7',
+              fontFamily: 'system-ui, -apple-system, sans-serif'
+            }}
+          >
+            {rank}
+          </span>
+        </div>
+      )}
+
+      <Link to={`/${content.type}/${content.id}`} className={cn("relative flex-grow", rank && "ml-12 md:ml-20")}>
+        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg relative">
           <img
             src={content.media.posterUrl}
             alt={content.title}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:brightness-50"
             loading="lazy"
           />
+          {progress !== undefined && (
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/20">
+              <div
+                className="h-full bg-accent transition-all duration-500"
+                style={{ width: `${progress * 100}%` }}
+              />
+            </div>
+          )}
         </div>
       </Link>
 
