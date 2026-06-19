@@ -15,6 +15,8 @@ export const HeroBanner = ({ content }: HeroBannerProps) => {
           src={content.media.backdropUrl}
           alt={content.title}
           className="w-full h-full object-cover"
+          // @ts-ignore - fetchPriority is a new attribute not yet in all React types
+          fetchPriority="high"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0F] via-[#0B0B0F]/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0F] via-transparent to-transparent" />
