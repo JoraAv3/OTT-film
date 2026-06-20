@@ -20,7 +20,8 @@ export const MOCK_MOVIES: Movie[] = [
     cast: [
       { id: 'c1', name: 'Elena Vance', role: 'Detective Jax' },
       { id: 'c2', name: 'Marcus Thorne', role: 'The Architect' }
-    ]
+    ],
+    progress: 0.45
   },
   {
     id: 'm2',
@@ -56,7 +57,8 @@ export const MOCK_MOVIES: Movie[] = [
       backdropUrl: 'https://picsum.photos/seed/m3b/1920/1080',
       videoUrl: '/media/videos/sample.mp4'
     },
-    cast: [{ id: 'c4', name: 'Sarah Green', role: 'Dr. Aris' }]
+    cast: [{ id: 'c4', name: 'Sarah Green', role: 'Dr. Aris' }],
+    progress: 0.12
   },
   {
     id: 'm4',
@@ -382,6 +384,7 @@ export const MOCK_SERIES: Series[] = [
       backdropUrl: 'https://picsum.photos/seed/s1b/1920/1080'
     },
     cast: [{ id: 'c10', name: 'Lyra Belacqua', role: 'Sky Pirate' }],
+    progress: 0.8,
     seasons: [
       {
         id: 's1-s1',
