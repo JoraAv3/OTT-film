@@ -6,19 +6,43 @@ import { cn } from '@/shared/lib/utils';
 interface MovieCardProps {
   content: Content;
   className?: string;
+  isTop10?: boolean;
+  rank?: number;
+  isContinueWatching?: boolean;
 }
 
-export const MovieCard = ({ content, className }: MovieCardProps) => {
+export const MovieCard = ({ content, className, isTop10, rank, isContinueWatching }: MovieCardProps) => {
   return (
-    <div className={cn("group relative flex-none w-[140px] md:w-[180px] transition-all duration-300 transform hover:scale-110 hover:z-20", className)}>
+    <div className={cn(
+      "group relative flex-none transition-all duration-300 transform hover:scale-110 hover:z-20",
+      isTop10 ? "w-[200px] md:w-[240px] ml-12" : "w-[140px] md:w-[180px]",
+      className
+    )}>
+      {isTop10 && rank && (
+        <div className="absolute -left-12 bottom-0 z-10 select-none pointer-events-none">
+           <span className="text-[120px] md:text-[180px] font-black leading-none text-transparent stroke-white/30 stroke-2 drop-shadow-[0_0_20px_rgba(0,0,0,0.5)]" style={{ WebkitTextStroke: '2px rgba(255,255,255,0.3)' }}>
+            {rank}
+          </span>
+        </div>
+      )}
+
       <Link to={`/${content.type}/${content.id}`}>
-        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg">
+        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg relative">
           <img
             src={content.media.posterUrl}
             alt={content.title}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:brightness-50"
             loading="lazy"
           />
+
+          {isContinueWatching && content.progress !== undefined && (
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/40">
+              <div
+                className="h-full bg-accent transition-all duration-1000"
+                style={{ width: `${content.progress * 100}%` }}
+              />
+            </div>
+          )}
         </div>
       </Link>
 

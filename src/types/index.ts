@@ -26,6 +26,7 @@ export interface BaseContent {
   isDemo: boolean;
   media: MediaAssets;
   cast: Cast[];
+  progress?: number; // 0 to 1, for "Continue Watching"
 }
 
 export interface Movie extends BaseContent {
