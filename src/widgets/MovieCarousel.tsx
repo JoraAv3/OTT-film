@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import React, { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MovieCard } from '@/shared/ui/MovieCard';
 import { Content } from '@/types';
@@ -8,7 +8,12 @@ interface MovieCarouselProps {
   items: Content[];
 }
 
-export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
+/**
+ * MovieCarousel component displays a horizontal scrolling list of MovieCards.
+ * Optimized with React.memo to prevent re-rendering the entire row unless
+ * the title or items list changes.
+ */
+export const MovieCarousel = React.memo(({ title, items }: MovieCarouselProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -59,4 +64,6 @@ export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
       </div>
     </section>
   );
-};
+});
+
+MovieCarousel.displayName = 'MovieCarousel';
