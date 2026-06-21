@@ -6,25 +6,54 @@ import { cn } from '@/shared/lib/utils';
 interface MovieCardProps {
   content: Content;
   className?: string;
+  progress?: number;
+  rank?: number;
 }
 
-export const MovieCard = ({ content, className }: MovieCardProps) => {
+export const MovieCard = ({ content, className, progress, rank }: MovieCardProps) => {
   return (
-    <div className={cn("group relative flex-none w-[140px] md:w-[180px] transition-all duration-300 transform hover:scale-110 hover:z-20", className)}>
-      <Link to={`/${content.type}/${content.id}`}>
-        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg">
+    <div className={cn(
+      "group relative flex-none transition-all duration-300 transform hover:scale-110 hover:z-20",
+      rank ? "w-[200px] md:w-[240px]" : "w-[140px] md:w-[180px]",
+      className
+    )}>
+      <Link to={`/${content.type}/${content.id}`} className="block">
+        <div className="relative aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg">
+          {rank && (
+            <div className="absolute -left-2 bottom-0 z-10 select-none pointer-events-none">
+               <span className="text-[120px] md:text-[160px] font-black leading-none text-black dark:text-white drop-shadow-[0_0_10px_rgba(108,92,231,0.5)] stroke-accent stroke-2 opacity-80">
+                {rank}
+              </span>
+            </div>
+          )}
+
           <img
             src={content.media.posterUrl}
             alt={content.title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:brightness-50"
+            className={cn(
+              "w-full h-full object-cover transition-transform duration-500 group-hover:brightness-50",
+              rank && "ml-[20%] w-[80%]"
+            )}
             loading="lazy"
           />
+
+          {progress !== undefined && (
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/20">
+              <div
+                className="h-full bg-accent transition-all duration-500"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          )}
         </div>
       </Link>
 
       {/* Hover Info Overlay */}
-      <div className="absolute inset-0 p-3 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-        <h3 className="text-white text-sm font-bold truncate">{content.title}</h3>
+      <div className={cn(
+        "absolute inset-0 p-3 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none",
+        rank && "left-[20%]"
+      )}>
+        <h3 className="text-white text-sm font-bold truncate drop-shadow-md">{content.title}</h3>
         <div className="flex items-center gap-2 mt-1">
           <div className="flex items-center text-[10px] text-yellow-400">
             <Star size={10} fill="currentColor" />

@@ -1,14 +1,15 @@
 import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MovieCard } from '@/shared/ui/MovieCard';
-import { Content } from '@/types';
+import { Content, WatchProgress } from '@/types';
 
 interface MovieCarouselProps {
   title: string;
-  items: Content[];
+  items: Content[] | WatchProgress[];
+  isRanked?: boolean;
 }
 
-export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
+export const MovieCarousel = ({ title, items, isRanked }: MovieCarouselProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -45,9 +46,20 @@ export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
           ref={scrollRef}
           className="flex gap-3 md:gap-4 overflow-x-auto px-4 md:px-12 no-scrollbar scroll-smooth"
         >
-          {items.map((item) => (
-            <MovieCard key={item.id} content={item} />
-          ))}
+          {items.map((item, index) => {
+             // Handle both Content and WatchProgress types
+             const content = 'content' in item && item.content ? item.content : item as Content;
+             const progress = 'progress' in item ? (item as WatchProgress).progress : undefined;
+
+             return (
+               <MovieCard
+                 key={content.id}
+                 content={content}
+                 progress={progress}
+                 rank={isRanked ? index + 1 : undefined}
+               />
+             );
+          })}
         </div>
 
         <button

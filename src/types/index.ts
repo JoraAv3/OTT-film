@@ -75,3 +75,40 @@ export interface SubscriptionPlan {
   features: string[];
   isPopular?: boolean;
 }
+
+export interface WatchProgress {
+  id: string;
+  userId: string;
+  contentId: string;
+  progress: number; // Percentage 0-100
+  lastWatched: string; // ISO string
+  content?: Content; // Populated for UI
+}
+
+export interface Favorite {
+  id: string;
+  userId: string;
+  contentId: string;
+  addedAt: string; // ISO string
+  content?: Content; // Populated for UI
+}
+
+export type Genre =
+  | 'Action' | 'Adventure' | 'Animation' | 'Comedy' | 'Crime'
+  | 'Documentary' | 'Drama' | 'Family' | 'Fantasy' | 'History'
+  | 'Horror' | 'Music' | 'Mystery' | 'Romance' | 'Sci-Fi'
+  | 'TV Movie' | 'Thriller' | 'War' | 'Western' | 'Reality-TV';
+
+export interface Actor {
+  id: string;
+  name: string;
+  biography: string;
+  imageUrl: string;
+}
+
+export interface Director {
+  id: string;
+  name: string;
+  biography: string;
+  imageUrl: string;
+}
