@@ -1,4 +1,4 @@
-import { Movie, Series, SubscriptionPlan } from '@/types';
+import { Movie, Series, SubscriptionPlan, User, WatchProgress } from '@/types';
 
 export const MOCK_MOVIES: Movie[] = [
   {
@@ -574,5 +574,34 @@ export const MOCK_PLANS: SubscriptionPlan[] = [
     name: 'Premium',
     price: 19.99,
     features: ['4K + HDR resolution', '4 screens at a time', 'No ads', 'Spatial audio']
+  }
+];
+
+export const MOCK_USER: User = {
+  id: 'u1',
+  email: 'demo@lumina.tv',
+  name: 'Demo User',
+  avatarUrl: 'https://picsum.photos/seed/u1/100/100',
+  subscription: {
+    planId: 'plan-standard',
+    status: 'active',
+    validUntil: '2026-12-31'
+  }
+};
+
+export const MOCK_WATCH_PROGRESS: WatchProgress[] = [
+  {
+    id: 'wp1',
+    userId: 'u1',
+    contentId: 'm1',
+    progress: 45,
+    lastWatched: new Date().toISOString()
+  },
+  {
+    id: 'wp2',
+    userId: 'u1',
+    contentId: 's1',
+    progress: 80,
+    lastWatched: new Date().toISOString()
   }
 ];

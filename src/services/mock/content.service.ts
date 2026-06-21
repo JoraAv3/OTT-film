@@ -1,55 +1,56 @@
-import { Content, Movie, Series } from '@/types';
-import { MOCK_MOVIES, MOCK_SERIES } from '@/data/mocks';
+import { MOCK_MOVIES, MOCK_SERIES, MOCK_WATCH_PROGRESS } from '@/data/mocks';
+import { Content, Movie, Series, WatchProgress } from '@/types';
 
-const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true';
-const SIMULATED_DELAY = 500;
+const DELAY = 500;
 
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 export const contentService = {
-  async getTrending(): Promise<Content[]> {
-    if (USE_MOCK) {
-      await delay(SIMULATED_DELAY);
-      return [...MOCK_MOVIES, ...MOCK_SERIES].sort(() => 0.5 - Math.random()).slice(0, 10);
-    }
-    // Future API call
-    return [];
+  getTrending: async (): Promise<Content[]> => {
+    await delay(DELAY);
+    return [...MOCK_MOVIES, ...MOCK_SERIES].sort((a, b) => b.rating - a.rating).slice(0, 10);
   },
 
-  async getMovies(): Promise<Movie[]> {
-    if (USE_MOCK) {
-      await delay(SIMULATED_DELAY);
-      return MOCK_MOVIES;
-    }
-    return [];
+  getMovies: async (): Promise<Movie[]> => {
+    await delay(DELAY);
+    return MOCK_MOVIES;
   },
 
-  async getSeries(): Promise<Series[]> {
-    if (USE_MOCK) {
-      await delay(SIMULATED_DELAY);
-      return MOCK_SERIES;
-    }
-    return [];
+  getSeries: async (): Promise<Series[]> => {
+    await delay(DELAY);
+    return MOCK_SERIES;
   },
 
-  async getContentById(id: string): Promise<Content | undefined> {
-    if (USE_MOCK) {
-      await delay(SIMULATED_DELAY);
-      return [...MOCK_MOVIES, ...MOCK_SERIES].find(item => item.id === id);
-    }
-    return undefined;
+  getContentById: async (id: string): Promise<Content | undefined> => {
+    await delay(DELAY);
+    return [...MOCK_MOVIES, ...MOCK_SERIES].find(c => c.id === id);
   },
 
-  async searchContent(query: string): Promise<Content[]> {
-    if (USE_MOCK) {
-      await delay(SIMULATED_DELAY);
-      const q = query.toLowerCase();
-      return [...MOCK_MOVIES, ...MOCK_SERIES].filter(
-        item =>
-          item.title.toLowerCase().includes(q) ||
-          item.genres.some(g => g.toLowerCase().includes(q))
-      );
-    }
-    return [];
+  getWatchProgress: async (userId: string): Promise<WatchProgress[]> => {
+    await delay(DELAY);
+    return MOCK_WATCH_PROGRESS.map(wp => ({
+      ...wp,
+      content: [...MOCK_MOVIES, ...MOCK_SERIES].find(c => c.id === wp.contentId)
+    }));
+  },
+
+  getRecommended: async (): Promise<Content[]> => {
+    await delay(DELAY);
+    return [...MOCK_MOVIES, ...MOCK_SERIES].filter(c => c.rating > 8.0).slice(0, 10);
+  },
+
+  getTop10: async (): Promise<Content[]> => {
+    await delay(DELAY);
+    return [...MOCK_MOVIES, ...MOCK_SERIES].sort((a, b) => b.rating - a.rating).slice(0, 10);
+  },
+
+  searchContent: async (query: string): Promise<Content[]> => {
+    await delay(DELAY);
+    const q = query.toLowerCase();
+    return [...MOCK_MOVIES, ...MOCK_SERIES].filter(c =>
+      c.title.toLowerCase().includes(q) ||
+      c.genres.some(g => g.toLowerCase().includes(q)) ||
+      c.description.toLowerCase().includes(q)
+    );
   }
 };
