@@ -2,28 +2,55 @@ import { Link } from 'react-router-dom';
 import { Play, Plus, Star } from 'lucide-react';
 import { Content } from '@/types';
 import { cn } from '@/shared/lib/utils';
+import React from 'react';
 
 interface MovieCardProps {
   content: Content;
   className?: string;
+  rank?: number;
+  progress?: number;
 }
 
-export const MovieCard = ({ content, className }: MovieCardProps) => {
+export const MovieCard = React.memo(({ content, className, rank, progress }: MovieCardProps) => {
   return (
-    <div className={cn("group relative flex-none w-[140px] md:w-[180px] transition-all duration-300 transform hover:scale-110 hover:z-20", className)}>
+    <div className={cn(
+      "group relative flex-none transition-all duration-300 transform hover:scale-110 hover:z-20",
+      rank ? "w-[200px] md:w-[280px]" : "w-[140px] md:w-[180px]",
+      className
+    )}>
       <Link to={`/${content.type}/${content.id}`}>
-        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg">
-          <img
-            src={content.media.posterUrl}
-            alt={content.title}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:brightness-50"
-            loading="lazy"
-          />
+        <div className="flex items-end">
+          {rank && (
+            <div className="relative -mr-12 md:-mr-20 z-10 select-none">
+              <span className="text-[120px] md:text-[180px] font-black leading-none text-transparent stroke-gray-500/30 stroke-2" style={{ WebkitTextStroke: '2px rgba(107, 107, 123, 0.5)' }}>
+                {rank}
+              </span>
+            </div>
+          )}
+          <div className="aspect-[2/3] w-full rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg relative">
+            <img
+              src={content.media.posterUrl}
+              alt={content.title}
+              className="w-full h-full object-cover transition-transform duration-500 group-hover:brightness-50"
+              loading="lazy"
+            />
+            {progress !== undefined && (
+              <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/20">
+                <div
+                  className="h-full bg-accent transition-all duration-500"
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+            )}
+          </div>
         </div>
       </Link>
 
       {/* Hover Info Overlay */}
-      <div className="absolute inset-0 p-3 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+      <div className={cn(
+        "absolute inset-0 p-3 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none",
+        rank && "ml-[20%] md:ml-[30%]"
+      )}>
         <h3 className="text-white text-sm font-bold truncate">{content.title}</h3>
         <div className="flex items-center gap-2 mt-1">
           <div className="flex items-center text-[10px] text-yellow-400">
@@ -48,4 +75,6 @@ export const MovieCard = ({ content, className }: MovieCardProps) => {
       </div>
     </div>
   );
-};
+});
+
+MovieCard.displayName = 'MovieCard';
