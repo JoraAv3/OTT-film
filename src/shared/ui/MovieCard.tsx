@@ -6,24 +6,47 @@ import { cn } from '@/shared/lib/utils';
 interface MovieCardProps {
   content: Content;
   className?: string;
+  rank?: number;
+  progress?: number;
 }
 
-export const MovieCard = ({ content, className }: MovieCardProps) => {
+export const MovieCard = ({ content, className, rank, progress }: MovieCardProps) => {
   return (
     <div className={cn("group relative flex-none w-[140px] md:w-[180px] transition-all duration-300 transform hover:scale-110 hover:z-20", className)}>
       <Link to={`/${content.type}/${content.id}`}>
-        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg">
+        <div className="aspect-[2/3] rounded-lg overflow-hidden bg-gray-200 dark:bg-[#1C1C24] shadow-lg relative">
           <img
             src={content.media.posterUrl}
             alt={content.title}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:brightness-50"
             loading="lazy"
           />
+
+          {rank && (
+            <div className="absolute -bottom-2 -left-2 text-7xl md:text-9xl font-black text-white drop-shadow-[0_0_20px_rgba(0,0,0,0.8)] z-10 select-none italic opacity-90 group-hover:opacity-40 transition-opacity">
+              {rank}
+            </div>
+          )}
+
+          {progress !== undefined && (
+            <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/30 z-10">
+              <div
+                className="h-full bg-accent"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          )}
+
+          {content.isDemo && (
+            <div className="absolute top-2 right-2 px-1.5 py-0.5 bg-accent/80 text-[8px] font-bold text-white rounded uppercase backdrop-blur-sm">
+              Demo
+            </div>
+          )}
         </div>
       </Link>
 
       {/* Hover Info Overlay */}
-      <div className="absolute inset-0 p-3 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+      <div className="absolute inset-0 p-3 flex flex-col justify-end opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none z-20">
         <h3 className="text-white text-sm font-bold truncate">{content.title}</h3>
         <div className="flex items-center gap-2 mt-1">
           <div className="flex items-center text-[10px] text-yellow-400">
