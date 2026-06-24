@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { contentService } from '@/services/mock/content.service';
 import { MovieCard } from '@/shared/ui/MovieCard';
 import { FilterPanel } from '@/widgets/FilterPanel';
@@ -6,20 +6,26 @@ import { Movie } from '@/types';
 
 export const Movies = () => {
   const [movies, setMovies] = useState<Movie[]>([]);
-  const [filteredMovies, setFilteredMovies] = useState<Movie[]>([]);
+  const [filters, setFilters] = useState({ genre: '', year: '', rating: '' });
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetch = async () => {
       const data = await contentService.getMovies();
       setMovies(data);
-      setFilteredMovies(data);
       setIsLoading(false);
     };
     fetch();
   }, []);
 
-  const handleFilter = (filters: any) => {
+  // Memoize the filter handler to maintain referential stability for FilterPanel
+  const handleFilter = useCallback((newFilters: any) => {
+    setFilters(newFilters);
+  }, []);
+
+  // Declaratively derive the filtered list using useMemo to avoid redundant render cycles
+  // and ensure synchronization between data and filters.
+  const filteredMovies = useMemo(() => {
     let result = [...movies];
 
     if (filters.genre) {
@@ -32,8 +38,8 @@ export const Movies = () => {
       result = result.filter(m => m.rating >= parseFloat(filters.rating));
     }
 
-    setFilteredMovies(result);
-  };
+    return result;
+  }, [movies, filters]);
 
   return (
     <div className="pt-24 pb-20 px-4 md:px-12">
