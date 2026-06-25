@@ -8,6 +8,22 @@ export interface MediaAssets {
   thumbnailUrl?: string;
 }
 
+export interface Actor {
+  id: string;
+  name: string;
+  imageUrl?: string;
+}
+
+export interface Director {
+  id: string;
+  name: string;
+}
+
+export interface Genre {
+  id: string;
+  name: string;
+}
+
 export interface Cast {
   id: string;
   name: string;
@@ -26,6 +42,7 @@ export interface BaseContent {
   isDemo: boolean;
   media: MediaAssets;
   cast: Cast[];
+  director?: Director;
 }
 
 export interface Movie extends BaseContent {
@@ -55,6 +72,19 @@ export interface Series extends BaseContent {
 }
 
 export type Content = Movie | Series;
+
+export interface WatchProgress {
+  contentId: string;
+  userId: string;
+  progress: number; // percentage 0-100
+  lastPlayedAt: string;
+}
+
+export interface Favorite {
+  contentId: string;
+  userId: string;
+  createdAt: string;
+}
 
 export interface User {
   id: string;

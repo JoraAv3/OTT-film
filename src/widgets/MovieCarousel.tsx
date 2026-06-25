@@ -2,13 +2,15 @@ import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MovieCard } from '@/shared/ui/MovieCard';
 import { Content } from '@/types';
+import { cn } from '@/shared/lib/utils';
 
 interface MovieCarouselProps {
   title: string;
-  items: Content[];
+  items: (Content & { progress?: number })[];
+  isTop10?: boolean;
 }
 
-export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
+export const MovieCarousel = ({ title, items, isTop10 }: MovieCarouselProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -25,7 +27,7 @@ export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
   if (items.length === 0) return null;
 
   return (
-    <section className="py-4 md:py-8 group/carousel relative">
+    <section className="py-4 md:py-8 group/carousel relative overflow-hidden">
       <div className="flex items-center justify-between px-4 md:px-12 mb-4">
         <h2 className="text-lg md:text-2xl font-bold tracking-tight">{title}</h2>
         <button className="text-xs md:text-sm font-semibold text-gray-500 hover:text-accent transition-colors">
@@ -43,10 +45,17 @@ export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
 
         <div
           ref={scrollRef}
-          className="flex gap-3 md:gap-4 overflow-x-auto px-4 md:px-12 no-scrollbar scroll-smooth"
+          className={cn(
+            "flex gap-3 md:gap-4 overflow-x-auto px-4 md:px-12 no-scrollbar scroll-smooth pb-4",
+            isTop10 && "pl-8 md:pl-20"
+          )}
         >
-          {items.map((item) => (
-            <MovieCard key={item.id} content={item} />
+          {items.map((item, index) => (
+            <MovieCard
+              key={item.id}
+              content={item}
+              rank={isTop10 ? index + 1 : undefined}
+            />
           ))}
         </div>
 
