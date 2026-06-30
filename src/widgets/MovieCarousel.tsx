@@ -5,10 +5,11 @@ import { Content } from '@/types';
 
 interface MovieCarouselProps {
   title: string;
-  items: Content[];
+  items: (Content & { progress?: number })[];
+  isTop10?: boolean;
 }
 
-export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
+export const MovieCarousel = ({ title, items, isTop10 }: MovieCarouselProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -43,10 +44,14 @@ export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
 
         <div
           ref={scrollRef}
-          className="flex gap-3 md:gap-4 overflow-x-auto px-4 md:px-12 no-scrollbar scroll-smooth"
+          className="flex gap-3 md:gap-4 overflow-x-auto px-4 md:px-12 no-scrollbar scroll-smooth pt-4 pb-8"
         >
-          {items.map((item) => (
-            <MovieCard key={item.id} content={item} />
+          {items.map((item, index) => (
+            <MovieCard
+              key={item.id}
+              content={item}
+              rank={isTop10 ? index + 1 : undefined}
+            />
           ))}
         </div>
 

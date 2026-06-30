@@ -23,5 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-# TypeScript build info
+# TypeScript
 *.tsbuildinfo
+next-env.d.ts

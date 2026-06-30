@@ -1,32 +1,70 @@
-# OTT-film — Premium Streaming Platform MVP
+# LUMINA - Premium Streaming Platform
 
-Documentation for a Netflix-quality streaming frontend (original brand). **Application code is built from scratch** per `JULES_TZ.md` (Google Jules).
+LUMINA is a high-end, cinematic movie streaming platform built with modern web technologies. This project is a full Single Page Application (SPA) designed to provide a premium viewing experience with a focus on performance and visual elegance.
 
-## Documentation
+## 🚀 Tech Stack
 
-| File | Description |
-|------|-------------|
-| [JULES_TZ.md](./JULES_TZ.md) | Main spec + Jules prompt |
-| [TZ_DESIGN.md](./TZ_DESIGN.md) | Design system, themes, UI references |
-| [TZ_STACK.md](./TZ_STACK.md) | Frontend & backend stack |
-| [TZ_LEGAL.md](./TZ_LEGAL.md) | Legal & compliance |
-| [TZ_MEDIA.md](./TZ_MEDIA.md) | Test media (no licensed movies) |
-| [AGENTS.md](./AGENTS.md) | Rules for Google Jules (auto-read) |
+- **Frontend:** React 19, TypeScript, Vite
+- **Styling:** Tailwind CSS 4
+- **State Management:** Zustand 5
+- **Routing:** React Router 7
+- **Icons:** Lucide React
+- **Architecture:** Feature-Sliced Design (FSD) Lite
 
-## Rules (Jules)
+## ✨ Key Features
 
-Jules reads **`AGENTS.md`** automatically from the repo root.  
-In your task prompt: `Read AGENTS.md and all TZ_*.md files. Follow JULES_TZ.md.`
+- **Cinematic UI:** Original branding with high-quality layouts, transitions, and hover effects.
+- **Responsive Design:** Optimized for desktop, tablet, and mobile viewing.
+- **Dynamic Theming:** Smooth toggle between Dark and Light modes.
+- **Rich Metadata:** Detailed movie and series information including cast, ratings, and episode lists.
+- **Interactive Experience:** Hover previews, "Top 10" ranking system, and watch progress tracking.
+- **Legal Compliance:** Integrated cookie consent banner and legal disclosure pages.
 
-## Media (MVP)
+## 🛠️ Project Structure
 
-Fictional titles and test assets only — see `TZ_MEDIA.md`.
+The project follows a modified Feature-Sliced Design (FSD) structure for scalability and maintainability:
 
-## Setup (after Jules scaffolds the app)
-
-```bash
-npm install
-npm run dev
+```text
+src/
+├── app/          # Global providers, styles, and layout
+├── pages/        # Full pages (Home, Movies, Series, Detail, Watch, etc.)
+├── widgets/      # Large reusable components (Header, Footer, Carousels)
+├── features/     # Business logic units (CookieBanner, ThemeToggle)
+├── entities/     # Domain-specific components (MovieCard, CastMember)
+├── shared/       # Reusable UI atoms, hooks, and utilities
+├── services/     # API/Mock data handling logic
+├── data/         # Mock data definitions
+├── types/        # TypeScript interfaces and types
+└── hooks/        # Global custom hooks
 ```
 
-Jules setup script: `npm install && npm run build`
+## 🏁 Getting Started
+
+### Prerequisites
+
+- Node.js (Latest LTS recommended)
+- npm or yarn
+
+### Installation
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+3. Build for production:
+   ```bash
+   npm run build
+   ```
+
+## 📝 Mock Mode
+
+By default, the application runs in **Mock Mode** (`VITE_USE_MOCK=true`), using fictional content and royalty-free media assets to demonstrate functionality without requiring a backend.
+
+---
+*LUMINA is a demo platform. All movie titles, descriptions, and media are fictional or used for illustrative purposes.*
