@@ -1,3 +1,4 @@
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { Play, Plus, Star } from 'lucide-react';
 import { Content } from '@/types';
@@ -8,7 +9,15 @@ interface MovieCardProps {
   className?: string;
 }
 
-export const MovieCard = ({ content, className }: MovieCardProps) => {
+/**
+ * MovieCard is memoized to prevent unnecessary re-renders when parent components update.
+ * This is particularly effective in lists (like Search results or Carousels) where
+ * parent state changes (like typing in a search bar) would otherwise trigger
+ * a full list re-render even if the movie data hasn't changed.
+ *
+ * Impact: Reduces re-renders from N (visible cards) to 0 during stable state updates.
+ */
+export const MovieCard = React.memo(({ content, className }: MovieCardProps) => {
   return (
     <div className={cn("group relative flex-none w-[140px] md:w-[180px] transition-all duration-300 transform hover:scale-110 hover:z-20", className)}>
       <Link to={`/${content.type}/${content.id}`}>
@@ -48,4 +57,6 @@ export const MovieCard = ({ content, className }: MovieCardProps) => {
       </div>
     </div>
   );
-};
+});
+
+MovieCard.displayName = 'MovieCard';
