@@ -51,5 +51,33 @@ export const contentService = {
       );
     }
     return [];
+  },
+
+  async getContinueWatching(): Promise<(Content & { progress: number })[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return [
+        { ...MOCK_MOVIES[0], progress: 65 },
+        { ...MOCK_SERIES[0], progress: 20 },
+        { ...MOCK_MOVIES[4], progress: 85 },
+      ];
+    }
+    return [];
+  },
+
+  async getRecommended(): Promise<Content[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return [...MOCK_MOVIES, ...MOCK_SERIES].sort(() => 0.5 - Math.random()).slice(0, 10);
+    }
+    return [];
+  },
+
+  async getTop10(): Promise<Content[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return [...MOCK_MOVIES, ...MOCK_SERIES].sort((a, b) => b.rating - a.rating).slice(0, 10);
+    }
+    return [];
   }
 };

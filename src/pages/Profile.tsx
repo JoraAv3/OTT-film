@@ -1,11 +1,13 @@
 import React from 'react';
 import { useAuthStore } from '@/hooks/useAuthStore';
-import { User, Mail, Shield, CreditCard, ChevronRight, Settings, Bell, HelpCircle } from 'lucide-react';
+import { useThemeStore } from '@/hooks/useThemeStore';
+import { User, Mail, Shield, CreditCard, ChevronRight, Settings, Bell, HelpCircle, Sun, Moon, Laptop } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { cn } from '@/shared/lib/utils';
 
 export const Profile = () => {
   const { user, isAuthenticated, logout } = useAuthStore();
+  const { theme, setTheme } = useThemeStore();
   const navigate = useNavigate();
 
   if (!isAuthenticated) {
@@ -67,6 +69,34 @@ export const Profile = () => {
             </div>
           </section>
 
+          <section className="bg-white dark:bg-[#1C1C24] rounded-2xl border border-black/5 dark:border-white/5 overflow-hidden mb-12">
+            <div className="p-6 border-b border-black/5 dark:border-white/5">
+              <h3 className="font-bold">Appearance</h3>
+            </div>
+            <div className="p-8">
+              <div className="grid grid-cols-3 gap-4">
+                <ThemeOption
+                  active={theme === 'light'}
+                  onClick={() => setTheme('light')}
+                  icon={<Sun size={20} />}
+                  label="Light"
+                />
+                <ThemeOption
+                  active={theme === 'dark'}
+                  onClick={() => setTheme('dark')}
+                  icon={<Moon size={20} />}
+                  label="Dark"
+                />
+                <ThemeOption
+                  active={theme === 'system'}
+                  onClick={() => setTheme('system')}
+                  icon={<Laptop size={20} />}
+                  label="System"
+                />
+              </div>
+            </div>
+          </section>
+
           <section className="bg-white dark:bg-[#1C1C24] rounded-2xl border border-black/5 dark:border-white/5 overflow-hidden">
             <div className="p-6 border-b border-black/5 dark:border-white/5 flex justify-between items-center">
               <h3 className="font-bold">Current Subscription</h3>
@@ -119,4 +149,19 @@ const ProfileField = ({ label, value }: { label: string; value: string }) => (
       {value}
     </div>
   </div>
+);
+
+const ThemeOption = ({ active, onClick, icon, label }: { active: boolean; onClick: () => void; icon: React.ReactNode; label: string }) => (
+  <button
+    onClick={onClick}
+    className={cn(
+      "flex flex-col items-center gap-3 p-4 rounded-2xl border-2 transition-all",
+      active
+        ? "bg-accent/5 border-accent text-accent"
+        : "bg-black/5 dark:bg-white/5 border-transparent text-gray-500 hover:bg-black/10 dark:hover:bg-white/10"
+    )}
+  >
+    {icon}
+    <span className="text-sm font-bold">{label}</span>
+  </button>
 );
