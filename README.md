@@ -1,32 +1,74 @@
-# OTT-film — Premium Streaming Platform MVP
+# LUMINA — Premium Streaming Platform MVP
 
-Documentation for a Netflix-quality streaming frontend (original brand). **Application code is built from scratch** per `JULES_TZ.md` (Google Jules).
+A high-performance, cinematic streaming platform frontend built with React 19, Vite, and Tailwind CSS 4.
 
-## Documentation
+## 🚀 Getting Started
 
-| File | Description |
-|------|-------------|
-| [JULES_TZ.md](./JULES_TZ.md) | Main spec + Jules prompt |
-| [TZ_DESIGN.md](./TZ_DESIGN.md) | Design system, themes, UI references |
-| [TZ_STACK.md](./TZ_STACK.md) | Frontend & backend stack |
-| [TZ_LEGAL.md](./TZ_LEGAL.md) | Legal & compliance |
-| [TZ_MEDIA.md](./TZ_MEDIA.md) | Test media (no licensed movies) |
-| [AGENTS.md](./AGENTS.md) | Rules for Google Jules (auto-read) |
+### Prerequisites
 
-## Rules (Jules)
+- Node.js (v20+)
+- npm
 
-Jules reads **`AGENTS.md`** automatically from the repo root.  
-In your task prompt: `Read AGENTS.md and all TZ_*.md files. Follow JULES_TZ.md.`
+### Installation
 
-## Media (MVP)
+1. Clone the repository
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-Fictional titles and test assets only — see `TZ_MEDIA.md`.
+### Development
 
-## Setup (after Jules scaffolds the app)
+Start the development server with mock data enabled:
 
 ```bash
-npm install
 npm run dev
 ```
 
-Jules setup script: `npm install && npm run build`
+The application will be available at `http://localhost:5173`.
+
+### Build
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+## 🛠 Tech Stack
+
+- **Frontend:** React 19, TypeScript, Vite
+- **Styling:** Tailwind CSS 4, Lucide React (Icons)
+- **State Management:** Zustand 5
+- **Routing:** React Router 7
+- **Media:** React Player (MP4 support)
+
+## 📁 Architecture (FSD-lite)
+
+The project follows a Feature-Sliced Design inspired structure:
+
+- `src/app/`: Global providers, layout, and styles.
+- `src/pages/`: Main application routes (Home, Movies, Series, Detail, etc.).
+- `src/widgets/`: Independent UI components like Header, Footer, and HeroBanner.
+- `src/features/`: User-facing features like CookieBanner.
+- `src/entities/`: Domain entities and business logic (placeholder).
+- `src/shared/`: Reusable UI atoms, hooks, and utility functions.
+- `src/services/mock/`: Mock API implementation for demo mode.
+- `src/data/mocks/`: Mock data (fictional movies, series, and plans).
+
+## 📄 Legal & Compliance
+
+This is a **DEMO PLATFORM**.
+- All movie titles, descriptions, and metadata are fictional.
+- Content is not commercially licensed.
+- Mock payments and registration are for UI demonstration only.
+- Privacy Policy and Terms of Service are templates for demonstration purposes.
+
+## 🎞 Media Assets
+
+- **Posters/Backdrops:** Dynamically generated via `picsum.photos` or stored in `public/media/`.
+- **Videos:** Royalty-free sample MP4 stored in `public/media/videos/sample.mp4`.
+
+---
+
+*Built by Jules for the LUMINA project.*

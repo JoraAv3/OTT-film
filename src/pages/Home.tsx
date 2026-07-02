@@ -8,18 +8,27 @@ export const Home = () => {
   const [trending, setTrending] = useState<Content[]>([]);
   const [movies, setMovies] = useState<Content[]>([]);
   const [series, setSeries] = useState<Content[]>([]);
+  const [continueWatching, setContinueWatching] = useState<(Content & { progress: number })[]>([]);
+  const [recommended, setRecommended] = useState<Content[]>([]);
+  const [top10, setTop10] = useState<Content[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const fetch = async () => {
-      const [t, m, s] = await Promise.all([
+      const [t, m, s, cw, r, top] = await Promise.all([
         contentService.getTrending(),
         contentService.getMovies(),
-        contentService.getSeries()
+        contentService.getSeries(),
+        contentService.getContinueWatching(),
+        contentService.getRecommended(),
+        contentService.getTop10()
       ]);
       setTrending(t);
       setMovies(m);
       setSeries(s);
+      setContinueWatching(cw);
+      setRecommended(r);
+      setTop10(top);
       setIsLoading(false);
     };
     fetch();
@@ -36,11 +45,11 @@ export const Home = () => {
       <div className="relative z-10 -mt-24 md:-mt-48">
         <MovieCarousel title="Trending Now" items={trending} />
         <MovieCarousel title="New Releases" items={movies.filter(m => m.year === 2024)} />
-        <MovieCarousel title="Binge-worthy Series" items={series} />
-        <MovieCarousel title="Action & Thrills" items={movies.filter(m => m.genres.includes('Action'))} />
-        <MovieCarousel title="Sci-Fi Journeys" items={movies.filter(m => m.genres.includes('Sci-Fi'))} />
-        <MovieCarousel title="Drama Selection" items={movies.filter(m => m.genres.includes('Drama'))} />
-        <MovieCarousel title="Lumina Originals" items={[...movies, ...series].filter(i => i.rating > 8.5)} />
+        <MovieCarousel title="Popular Movies" items={movies.sort((a, b) => b.rating - a.rating).slice(0, 10)} />
+        <MovieCarousel title="TV Series" items={series} />
+        <MovieCarousel title="Continue Watching" items={continueWatching} />
+        <MovieCarousel title="Recommended For You" items={recommended} />
+        <MovieCarousel title="Top 10" items={top10} isTop10 />
       </div>
     </div>
   );
