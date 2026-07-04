@@ -54,6 +54,12 @@ export interface Series extends BaseContent {
   seasons: Season[];
 }
 
+export interface WatchProgress {
+  contentId: string;
+  progress: number; // percentage 0-100
+  lastWatched: string; // ISO date
+}
+
 export type Content = Movie | Series;
 
 export interface User {

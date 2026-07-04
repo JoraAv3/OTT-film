@@ -31,3 +31,12 @@ body {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+/* Ranking numbers styling */
+.stroke-text {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.4);
+}
+
+.outline-text {
+  paint-order: stroke fill;
+}
