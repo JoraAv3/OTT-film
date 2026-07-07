@@ -31,3 +31,21 @@ body {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+/* Custom stroke and outline text for rankings */
+.stroke-text {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.5);
+  color: transparent;
+}
+
+.dark .stroke-text {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.3);
+}
+
+.outline-text {
+  text-shadow:
+    -1px -1px 0 #000,
+     1px -1px 0 #000,
+    -1px  1px 0 #000,
+     1px  1px 0 #000;
+}
