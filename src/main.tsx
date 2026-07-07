@@ -18,6 +18,7 @@ import { PrivacyPolicy } from '@/pages/PrivacyPolicy';
 import { TermsOfService } from '@/pages/TermsOfService';
 import { NotFound } from '@/pages/NotFound';
 import { AdminPlaceholder } from '@/pages/Admin';
+import { ForgotPassword } from '@/pages/ForgotPassword';
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(
@@ -43,7 +44,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/watch/:id" element={<WatchPage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/forgot-password" element={<NotFound />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
         </Routes>
       </BrowserRouter>
     </ThemeProvider>

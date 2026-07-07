@@ -2,13 +2,15 @@ import { useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MovieCard } from '@/shared/ui/MovieCard';
 import { Content } from '@/types';
+import { cn } from '@/shared/lib/utils';
 
 interface MovieCarouselProps {
   title: string;
   items: Content[];
+  variant?: 'default' | 'top10';
 }
 
-export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
+export const MovieCarousel = ({ title, items, variant = 'default' }: MovieCarouselProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -43,10 +45,20 @@ export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
 
         <div
           ref={scrollRef}
-          className="flex gap-3 md:gap-4 overflow-x-auto px-4 md:px-12 no-scrollbar scroll-smooth"
+          className={cn(
+            "flex overflow-x-auto px-4 md:px-12 no-scrollbar scroll-smooth",
+            variant === 'top10' ? "gap-12 md:gap-20 py-4" : "gap-3 md:gap-4"
+          )}
         >
-          {items.map((item) => (
-            <MovieCard key={item.id} content={item} />
+          {items.map((item, index) => (
+            <div key={item.id} className="relative flex-none">
+              {variant === 'top10' && (
+                <span className="absolute -left-8 md:-left-12 bottom-0 text-[120px] md:text-[180px] font-black leading-none stroke-text select-none z-0">
+                  {index + 1}
+                </span>
+              )}
+              <MovieCard content={item} className={variant === 'top10' ? "relative z-10" : ""} />
+            </div>
           ))}
         </div>
 

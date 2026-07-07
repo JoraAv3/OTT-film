@@ -32,6 +32,40 @@ export const contentService = {
     return [];
   },
 
+  async getPopular(): Promise<Content[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return [...MOCK_MOVIES, ...MOCK_SERIES].filter(i => i.rating > 8.0).sort(() => 0.5 - Math.random());
+    }
+    return [];
+  },
+
+  async getRecommended(): Promise<Content[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return [...MOCK_MOVIES, ...MOCK_SERIES].sort(() => 0.5 - Math.random()).slice(0, 12);
+    }
+    return [];
+  },
+
+  async getContinueWatching(): Promise<Content[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return [...MOCK_MOVIES, ...MOCK_SERIES].filter(i => i.progress !== undefined);
+    }
+    return [];
+  },
+
+  async getTop10(): Promise<Content[]> {
+    if (USE_MOCK) {
+      await delay(SIMULATED_DELAY);
+      return [...MOCK_MOVIES, ...MOCK_SERIES]
+        .filter(i => i.rank !== undefined)
+        .sort((a, b) => (a.rank || 0) - (b.rank || 0));
+    }
+    return [];
+  },
+
   async getContentById(id: string): Promise<Content | undefined> {
     if (USE_MOCK) {
       await delay(SIMULATED_DELAY);

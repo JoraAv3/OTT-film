@@ -11,6 +11,7 @@ export const MOCK_MOVIES: Movie[] = [
     ageRating: '16+',
     rating: 8.9,
     isDemo: true,
+    rank: 1,
     duration: 7200,
     media: {
       posterUrl: 'https://picsum.photos/seed/m1p/300/450',
@@ -32,6 +33,7 @@ export const MOCK_MOVIES: Movie[] = [
     ageRating: '16+',
     rating: 7.5,
     isDemo: true,
+    progress: 45,
     duration: 6300,
     media: {
       posterUrl: 'https://picsum.photos/seed/m2p/300/450',
@@ -50,6 +52,7 @@ export const MOCK_MOVIES: Movie[] = [
     ageRating: '12+',
     rating: 8.2,
     isDemo: true,
+    progress: 80,
     duration: 5800,
     media: {
       posterUrl: 'https://picsum.photos/seed/m3p/300/450',
@@ -104,6 +107,7 @@ export const MOCK_MOVIES: Movie[] = [
     ageRating: '16+',
     rating: 8.4,
     isDemo: true,
+    rank: 4,
     duration: 6600,
     media: {
       posterUrl: 'https://picsum.photos/seed/m6p/300/450',
@@ -194,6 +198,7 @@ export const MOCK_MOVIES: Movie[] = [
     ageRating: '16+',
     rating: 8.0,
     isDemo: true,
+    rank: 10,
     duration: 7200,
     media: {
       posterUrl: 'https://picsum.photos/seed/m11p/300/450',
@@ -248,6 +253,7 @@ export const MOCK_MOVIES: Movie[] = [
     ageRating: '12+',
     rating: 8.5,
     isDemo: true,
+    rank: 6,
     duration: 9000,
     media: {
       posterUrl: 'https://picsum.photos/seed/m14p/300/450',
@@ -266,6 +272,7 @@ export const MOCK_MOVIES: Movie[] = [
     ageRating: '0+',
     rating: 8.3,
     isDemo: true,
+    rank: 8,
     duration: 6600,
     media: {
       posterUrl: 'https://picsum.photos/seed/m15p/300/450',
@@ -377,6 +384,7 @@ export const MOCK_SERIES: Series[] = [
     ageRating: '12+',
     rating: 9.2,
     isDemo: true,
+    rank: 2,
     media: {
       posterUrl: 'https://picsum.photos/seed/s1p/300/450',
       backdropUrl: 'https://picsum.photos/seed/s1b/1920/1080'
@@ -410,6 +418,7 @@ export const MOCK_SERIES: Series[] = [
     ageRating: '18+',
     rating: 8.7,
     isDemo: true,
+    rank: 3,
     media: {
       posterUrl: 'https://picsum.photos/seed/s2p/300/450',
       backdropUrl: 'https://picsum.photos/seed/s2b/1920/1080'
@@ -444,6 +453,7 @@ export const MOCK_SERIES: Series[] = [
     ageRating: '0+',
     rating: 9.5,
     isDemo: true,
+    rank: 7,
     media: {
       posterUrl: 'https://picsum.photos/seed/s4p/300/450',
       backdropUrl: 'https://picsum.photos/seed/s4b/1920/1080'
@@ -461,6 +471,7 @@ export const MOCK_SERIES: Series[] = [
     ageRating: '16+',
     rating: 8.4,
     isDemo: true,
+    rank: 9,
     media: {
       posterUrl: 'https://picsum.photos/seed/s5p/300/450',
       backdropUrl: 'https://picsum.photos/seed/s5b/1920/1080'
@@ -512,6 +523,7 @@ export const MOCK_SERIES: Series[] = [
     ageRating: '18+',
     rating: 8.9,
     isDemo: true,
+    rank: 5,
     media: {
       posterUrl: 'https://picsum.photos/seed/s8p/300/450',
       backdropUrl: 'https://picsum.photos/seed/s8b/1920/1080'
