@@ -31,3 +31,19 @@ body {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+.stroke-text {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.5);
+}
+
+.outline-text {
+  text-shadow:
+    -1px -1px 0 rgba(108, 92, 231, 0.3),
+     1px -1px 0 rgba(108, 92, 231, 0.3),
+    -1px  1px 0 rgba(108, 92, 231, 0.3),
+     1px  1px 0 rgba(108, 92, 231, 0.3);
+}
+
+.dark .stroke-text {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.8);
+}

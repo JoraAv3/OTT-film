@@ -1,32 +1,74 @@
-# OTT-film — Premium Streaming Platform MVP
+# LUMINA Streaming Platform
 
-Documentation for a Netflix-quality streaming frontend (original brand). **Application code is built from scratch** per `JULES_TZ.md` (Google Jules).
+A premium, cinematic movie streaming platform MVP built with React 19, TypeScript, and Tailwind CSS 4.
 
-## Documentation
+## Features
 
-| File | Description |
-|------|-------------|
-| [JULES_TZ.md](./JULES_TZ.md) | Main spec + Jules prompt |
-| [TZ_DESIGN.md](./TZ_DESIGN.md) | Design system, themes, UI references |
-| [TZ_STACK.md](./TZ_STACK.md) | Frontend & backend stack |
-| [TZ_LEGAL.md](./TZ_LEGAL.md) | Legal & compliance |
-| [TZ_MEDIA.md](./TZ_MEDIA.md) | Test media (no licensed movies) |
-| [AGENTS.md](./AGENTS.md) | Rules for Google Jules (auto-read) |
+- **Original Brand**: Cinematic identity (LUMINA) with a custom design system.
+- **Full SPA**: 12+ routes including Home, Movies, Series, Detail, Watch, Profile, and more.
+- **Dark & Light Themes**: Persistent theme switching with system preference support.
+- **Mock API**: Fully functional demonstration mode using fictional content.
+- **Cinematic UX**: High-quality hero banners, hover card previews, and smooth carousels.
+- **Responsive Design**: Optimized for mobile (bottom navigation) and desktop.
+- **Legal Compliance**: Privacy, Terms, and Cookie consent UI.
 
-## Rules (Jules)
+## Tech Stack
 
-Jules reads **`AGENTS.md`** automatically from the repo root.  
-In your task prompt: `Read AGENTS.md and all TZ_*.md files. Follow JULES_TZ.md.`
+- **Framework**: React 19 + Vite
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS 4
+- **Routing**: React Router 7
+- **State Management**: Zustand 5
+- **Icons**: Lucide React
+- **Video Player**: React Player
 
-## Media (MVP)
+## Project Structure
 
-Fictional titles and test assets only — see `TZ_MEDIA.md`.
+Following the FSD-lite architecture:
+- `src/app`: Application shell, providers, and layout.
+- `src/pages`: Individual page components (Home, Search, Profile, etc.).
+- `src/widgets`: Complex UI components (Header, Footer, HeroBanner, MovieCarousel).
+- `src/features`: Business-logic specific features (CookieBanner, Auth).
+- `src/entities`: Domain entities and core logic.
+- `src/shared`: Reusable UI atoms, hooks, and utility functions.
+- `src/data/mocks`: Mock data for movies, series, and users.
+- `src/services/mock`: Simulation of API services.
 
-## Setup (after Jules scaffolds the app)
+## Setup Instructions
 
-```bash
-npm install
-npm run dev
-```
+1. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
 
-Jules setup script: `npm install && npm run build`
+2. **Environment Configuration**:
+   The app uses a `.env` file for configuration. Ensure `VITE_USE_MOCK=true` is set.
+
+3. **Development Server**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Production Build**:
+   ```bash
+   npm run build
+   ```
+
+## Routes
+
+- `/` - Home (Trending, New, Popular, etc.)
+- `/movies` - Movie Catalog with filters
+- `/series` - TV Series Catalog
+- `/movie/:id` - Movie Detail Page
+- `/series/:id` - Series Detail Page
+- `/watch/:id` - Cinematic Video Player
+- `/search` - Global Search
+- `/favorites` - User's Saved List
+- `/login` / `/register` - Authentication
+- `/profile` - User Settings
+- `/subscription` - Pricing Plans
+- `/privacy` / `/terms` - Legal Pages
+
+## License
+
+Demo platform. Content is not commercially licensed. Fictional titles only.

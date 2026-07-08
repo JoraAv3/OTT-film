@@ -1,15 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Search, User, Menu, X, Sun, Moon, LogOut } from 'lucide-react';
+import { Search, User, Menu, X, LogOut } from 'lucide-react';
 import { useAuthStore } from '@/hooks/useAuthStore';
-import { useThemeStore } from '@/hooks/useThemeStore';
 import { cn } from '@/shared/lib/utils';
+import { ThemeToggle } from '@/shared/ui/ThemeToggle';
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { isAuthenticated, user, logout } = useAuthStore();
-  const { theme, setTheme } = useThemeStore();
   const location = useLocation();
 
   useEffect(() => {
@@ -23,10 +22,6 @@ export const Header = () => {
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [location]);
-
-  const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
-  };
 
   return (
     <header
@@ -54,13 +49,7 @@ export const Header = () => {
           <Search size={20} className="text-gray-200" />
         </Link>
 
-        <button
-          onClick={toggleTheme}
-          className="p-2 hover:bg-white/10 rounded-full transition-colors"
-          aria-label="Toggle theme"
-        >
-          {theme === 'dark' ? <Sun size={20} className="text-gray-200" /> : <Moon size={20} className="text-gray-200" />}
-        </button>
+        <ThemeToggle />
 
         {isAuthenticated ? (
           <div className="relative group">
