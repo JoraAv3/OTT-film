@@ -6,9 +6,10 @@ import { Content } from '@/types';
 interface MovieCarouselProps {
   title: string;
   items: Content[];
+  variant?: 'default' | 'top10' | 'progress';
 }
 
-export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
+export const MovieCarousel = ({ title, items, variant = 'default' }: MovieCarouselProps) => {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -45,8 +46,14 @@ export const MovieCarousel = ({ title, items }: MovieCarouselProps) => {
           ref={scrollRef}
           className="flex gap-3 md:gap-4 overflow-x-auto px-4 md:px-12 no-scrollbar scroll-smooth"
         >
-          {items.map((item) => (
-            <MovieCard key={item.id} content={item} />
+          {items.map((item, index) => (
+            <MovieCard
+              key={item.id}
+              content={item}
+              rank={variant === 'top10' ? index + 1 : undefined}
+              progress={variant === 'progress' ? (parseInt(item.id.replace(/\D/g, '')) * 7) % 80 + 10 : undefined}
+              className={variant === 'top10' ? 'mr-4 md:mr-8' : ''}
+            />
           ))}
         </div>
 
